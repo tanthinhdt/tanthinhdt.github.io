@@ -72,7 +72,7 @@ export const publicationsData = [
     sourceCodeUrl: "https://github.com/tanthinhdt/vasr",
     datasetUrl: "https://huggingface.co/datasets/tanthinhdt/vasr",
     datasetIconUrl: publicAsset("brand/hugging-face-logo.svg"),
-    citationCount: 0,
+    citationCount: 1,
     citationSource: "Crossref",
     citationChecked: "November 2026",
     isHighlight: true,
