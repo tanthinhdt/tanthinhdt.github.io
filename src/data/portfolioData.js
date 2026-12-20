@@ -105,7 +105,7 @@ export const publicationsData = [
     journalRankSource: "SCImago Journal Rank",
     journalRankYear: "2024",
     journalRankChecked: "October 2026",
-    citationCount: 19,
+    citationCount: 18,
     citationSource: "Crossref",
     citationChecked: "December 2026",
     isHighlight: true,
