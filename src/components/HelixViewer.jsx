@@ -105,6 +105,8 @@ export default function HelixViewer() {
         viewer.zoomTo();
         viewer.zoom(1.25);
         viewerRef.current = viewer;
+        // Spin by default, unless the visitor asks their system to reduce motion.
+        setSpinning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
         setStatus('ready');
       } catch {
         if (!cancelled) setStatus('error');
@@ -171,8 +173,6 @@ export default function HelixViewer() {
   const resetView = () => {
     const viewer = viewerRef.current;
     if (!viewer) return;
-    setSpinning(false);
-    viewer.spin(false);
     viewer.zoomTo();
     viewer.zoom(1.25);
     viewer.render();
