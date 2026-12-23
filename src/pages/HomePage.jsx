@@ -16,7 +16,6 @@ import {
   Quote,
   Sparkles
 } from 'lucide-react';
-import portraitWebp from '../assets/portrait.webp';
 import { GithubIcon, LinkedinIcon, OrcidIcon } from '../components/Icons';
 import {
   awardsData,
@@ -113,7 +112,7 @@ export default function HomePage() {
             <div className="portrait-glow" />
             <div className="portrait-image-wrapper">
               <img
-                src={portraitWebp}
+                src="/portrait.webp"
                 width="655"
                 height="823"
                 alt={`${profileData.name} (${profileData.englishName} / ${profileData.koreanName})`}
