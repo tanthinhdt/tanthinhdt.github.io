@@ -23,6 +23,7 @@ const translations = {
       experience: 'Experience', awards: 'Awards', details: 'Details', visitorMap: 'Visitors by Country',
       grade: 'Grade:', interest1: 'Anticancer Peptides', interest2: 'Peptide Prediction', interest3: 'Medical Imaging', interest4: 'Biomedical AI', visitors: 'Visitors around the world', visitorsLabel: 'World map showing visitor countries', countryList: 'Visitor countries ranked by visitors', conference: 'Conference', journal: 'Journal'
     },
+    figure: { kicker: 'Sequence view', caption: 'My name, Tan Thinh, written in one-letter amino-acid code.', hydrophobic: 'Hydrophobic', polar: 'Polar uncharged', basic: 'Basic', wheel: 'Helical wheel of the eight residues TANTHINH, placed 100 degrees apart' },
     experience: {
       tag: 'Career & Experience', title: 'Professional', titleAccent: 'Experience',
       description: 'My journey in AI engineering, data annotation, and quality assurance.',
@@ -80,6 +81,7 @@ const translations = {
       experience: 'Kinh nghiệm', awards: 'Giải thưởng', details: 'Chi tiết', visitorMap: 'Khách truy cập theo quốc gia',
       grade: 'Xếp loại:', interest1: 'Peptide kháng ung thư', interest2: 'Dự đoán peptide', interest3: 'Ảnh y sinh', interest4: 'AI y sinh', visitors: 'Khách truy cập trên toàn thế giới', visitorsLabel: 'Bản đồ thế giới thể hiện các quốc gia của khách truy cập', countryList: 'Các quốc gia được xếp hạng theo số khách', conference: 'Hội nghị', journal: 'Tạp chí'
     },
+    figure: { kicker: 'Trình tự', caption: 'Tên tôi, Tan Thinh, viết bằng mã amino acid một chữ cái.', hydrophobic: 'Kỵ nước', polar: 'Phân cực không tích điện', basic: 'Tính bazơ', wheel: 'Biểu đồ bánh xe xoắn của tám gốc TANTHINH, cách nhau 100 độ' },
     experience: {
       tag: 'Sự nghiệp & Kinh nghiệm', title: 'Kinh nghiệm', titleAccent: 'chuyên môn',
       description: 'Hành trình của tôi trong kỹ thuật AI, gán nhãn dữ liệu và đảm bảo chất lượng.',
@@ -137,6 +139,7 @@ const translations = {
       experience: '경력', awards: '수상', details: '자세히', visitorMap: '국가별 방문자',
       grade: '성적:', interest1: '항암 펩타이드', interest2: '펩타이드 예측', interest3: '의료 영상', interest4: '바이오메디컬 AI', visitors: '전 세계 방문자', visitorsLabel: '방문 국가를 보여주는 세계 지도', countryList: '방문자 수 기준 국가 순위', conference: '학술대회', journal: '저널'
     },
+    figure: { kicker: '서열 보기', caption: '제 이름 Tan Thinh를 아미노산 한 글자 코드로 표기했습니다.', hydrophobic: '소수성', polar: '극성 비전하', basic: '염기성', wheel: '100도 간격으로 배치한 8개 잔기 TANTHINH의 나선 바퀴 그림' },
     experience: {
       tag: '경력 및 경험', title: '전문', titleAccent: '경력',
       description: 'AI 엔지니어링, 데이터 주석 및 품질 보증 분야에서의 여정입니다.',

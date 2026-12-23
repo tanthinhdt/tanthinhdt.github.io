@@ -7,7 +7,9 @@ export default function NotFoundPage() {
 
   return (
     <div className="page-content container not-found-page">
-      <span className="tag">404</span>
+      <div className="alignment-gap" role="img" aria-label="404">
+        {['4', '0', '4'].map((digit, index) => <span key={index}>{digit}</span>)}
+      </div>
       <h1>{t('notFound.title')}</h1>
       <p>{t('notFound.description')}</p>
       <Link to="/" className="btn-primary">

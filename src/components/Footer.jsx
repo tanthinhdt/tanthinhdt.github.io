@@ -8,7 +8,7 @@ const CURRENT_YEAR = new Date().getFullYear();
 export default function Footer() {
   const { t } = useLanguage();
   return (
-    <footer style={{ padding: '4rem 0 3rem', marginTop: '4rem', textAlign: 'center', color: 'var(--text-muted)', borderTop: '1px solid var(--glass-border)' }}>
+    <footer style={{ padding: '4rem 0 3rem', marginTop: '4rem', textAlign: 'center', color: 'var(--text-muted)', borderTop: '1px solid var(--border)' }}>
       <div className="container">
         <div className="flex gap-4 mb-4" style={{ justifyContent: 'center', flexWrap: 'wrap' }}>
           <Link to="/" style={{ color: 'var(--text-secondary)' }}>{t('nav.home')}</Link>
