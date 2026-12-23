@@ -3,28 +3,26 @@ import { motion } from 'framer-motion';
 import { Award, ExternalLink, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { credentialsData } from '../data/portfolioData';
+import PageHeader from '../components/PageHeader';
 import { useLanguage } from '../useLanguage';
 
 export default function CredentialsPage() {
   const { t, content, formatPeriod } = useLanguage();
   return (
     <div className="page-content container" style={{ paddingTop: '7.5rem', minHeight: '85vh' }}>
-      <div className="mb-6">
-        <span className="tag mb-2">{t('credentials.tag')}</span>
-        <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', marginBottom: '0.75rem' }}>
-          {t('credentials.title')} <span className="text-gradient">{t('credentials.titleAccent')}</span>
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1.15rem', maxWidth: '680px' }}>
-          {t('credentials.description')}
-        </p>
-      </div>
+      <PageHeader
+        kicker={t('credentials.tag')}
+        title={t('credentials.title')}
+        accent={t('credentials.titleAccent')}
+        description={t('credentials.description')}
+      />
 
       <div className="credentials-list">
         {credentialsData.map((credential) => (
           <motion.div
             key={credential.id}
             id={credential.id}
-            className="glass-panel anchor-target"
+            className="panel anchor-target"
             style={{ padding: '2rem', maxWidth: '720px' }}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}

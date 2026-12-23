@@ -3,28 +3,26 @@ import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { experienceData } from '../data/portfolioData';
+import PageHeader from '../components/PageHeader';
 import { useLanguage } from '../useLanguage';
 
 export default function ExperiencePage() {
   const { t, content, formatPeriod } = useLanguage();
   return (
     <div className="page-content container" style={{ paddingTop: '7.5rem', minHeight: '85vh' }}>
-      <div className="mb-6">
-        <span className="tag mb-2">{t('experience.tag')}</span>
-        <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', marginBottom: '0.75rem' }}>
-          {t('experience.title')} <span className="text-gradient">{t('experience.titleAccent')}</span>
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1.15rem', maxWidth: '680px' }}>
-          {t('experience.description')}
-        </p>
-      </div>
+      <PageHeader
+        kicker={t('experience.tag')}
+        title={t('experience.title')}
+        accent={t('experience.titleAccent')}
+        description={t('experience.description')}
+      />
 
-      <div className="flex" style={{ flexDirection: 'column', gap: '2rem' }}>
+      <div className="flex backbone" style={{ flexDirection: 'column', gap: '2rem' }}>
         {experienceData.map((exp) => (
           <motion.div 
             key={exp.id} 
             id={exp.id}
-            className="glass-panel anchor-target" 
+            className="panel anchor-target" 
             style={{ padding: '2.25rem' }}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, Search, Copy, Check, FileCode, FileText, Tag, Quote } from 'lucide-react';
 import { GithubIcon } from '../components/Icons';
 import { publicationsData } from '../data/portfolioData';
+import PageHeader from '../components/PageHeader';
 import { useLanguage } from '../useLanguage';
 
 export default function PublicationsPage() {
@@ -47,18 +48,15 @@ export default function PublicationsPage() {
   return (
     <div className="page-content container" style={{ paddingTop: '7.5rem', minHeight: '85vh' }}>
       {/* Page Header */}
-      <div className="mb-6">
-        <span className="tag mb-2">{t('publications.tag')}</span>
-        <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', marginBottom: '0.75rem' }}>
-          {t('publications.title')} <span className="text-gradient">{t('publications.titleAccent')}</span>
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1.15rem', maxWidth: '680px' }}>
-          {t('publications.description')}
-        </p>
-      </div>
+      <PageHeader
+        kicker={t('publications.tag')}
+        title={t('publications.title')}
+        accent={t('publications.titleAccent')}
+        description={t('publications.description')}
+      />
 
       {/* Filter and Search Bar */}
-      <div className="glass-panel mb-6" style={{ padding: '1.25rem 1.5rem' }}>
+      <div className="panel mb-6" style={{ padding: '1.25rem 1.5rem' }}>
         <div className="flex items-center" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
           {/* Filter Pills */}
           <div className="flex gap-2" style={{ flexWrap: 'wrap' }}>
@@ -106,7 +104,7 @@ export default function PublicationsPage() {
       {/* Publications List */}
       <div className="flex" style={{ flexDirection: 'column', gap: '1.75rem' }}>
         {filteredPubs.length === 0 ? (
-          <div className="glass-panel" style={{ textAlign: 'center', padding: '3rem' }}>
+          <div className="panel" style={{ textAlign: 'center', padding: '3rem' }}>
             <p style={{ color: 'var(--text-secondary)' }}>{t('publications.empty')}</p>
           </div>
         ) : (
@@ -114,7 +112,7 @@ export default function PublicationsPage() {
             <motion.div 
               key={pub.id} 
               id={pub.id}
-              className="glass-panel anchor-target"
+              className="panel anchor-target"
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
@@ -122,10 +120,10 @@ export default function PublicationsPage() {
             >
               <div className="flex items-center gap-2 mb-3" style={{ flexWrap: 'wrap' }}>
                 <span className="tag">{pub.year}</span>
-                <span className="tag" style={{ background: 'rgba(20, 184, 166, 0.08)', color: 'var(--accent-cyan)', borderColor: 'rgba(20, 184, 166, 0.2)' }}>
+                <span className="tag">
                   {pub.category === 'conference' ? t('publications.conference') : t('publications.journal')}
                 </span>
-                <span className="tag" style={{ fontSize: '0.75rem', color: 'var(--text-muted)', background: 'transparent' }}>
+                <span className="tag tag--plain">
                   DOI: {pub.doi}
                 </span>
                 {pub.citationCount > 0 && (
@@ -189,7 +187,7 @@ export default function PublicationsPage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex gap-3 items-center" style={{ flexWrap: 'wrap', borderTop: '1px solid var(--glass-border)', paddingTop: '1.25rem' }}>
+              <div className="flex gap-3 items-center" style={{ flexWrap: 'wrap', borderTop: '1px solid var(--border)', paddingTop: '1.25rem' }}>
                 <a 
                   href={pub.link} 
                   target="_blank" 
@@ -264,8 +262,8 @@ export default function PublicationsPage() {
                 >
                   {copiedId === pub.id ? (
                     <>
-                      <Check size={16} style={{ color: '#10b981' }} />
-                      <span style={{ color: '#10b981' }}>{t('publications.copied')}</span>
+                      <Check size={16} style={{ color: 'var(--success)' }} />
+                      <span style={{ color: 'var(--success)' }}>{t('publications.copied')}</span>
                     </>
                   ) : (
                     <>
@@ -296,8 +294,8 @@ export default function PublicationsPage() {
                   animate={{ opacity: 1, height: 'auto' }}
                   className="mt-4"
                   style={{ 
-                    background: 'rgba(15, 23, 42, 0.04)', 
-                    border: '1px solid var(--glass-border)', 
+                    background: 'var(--surface-muted)', 
+                    border: '1px solid var(--border)', 
                     borderRadius: '12px', 
                     padding: '1rem', 
                     fontFamily: 'monospace', 

@@ -3,19 +3,19 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  AudioWaveform,
   Award,
   Briefcase,
   ChevronRight,
-  Cpu,
+  Dna,
+  Microscope,
   ExternalLink,
   GraduationCap,
-  Leaf,
   Mail,
   MapPin,
-  Quote,
-  Sparkles
+  Quote
 } from 'lucide-react';
+import { SequenceFigure } from '../components/Peptide';
+import ResearchVisual from '../components/ResearchVisual';
 import { GithubIcon, LinkedinIcon, OrcidIcon } from '../components/Icons';
 import {
   awardsData,
@@ -28,8 +28,8 @@ import {
 import { useLanguage } from '../useLanguage';
 
 const projectVisuals = {
-  'mapr-2025': { number: '01', icon: AudioWaveform, className: 'research-visual--speech' },
-  'procs-2024': { number: '02', icon: Leaf, className: 'research-visual--bio' }
+  'mapr-2025': 'audio-visual',
+  'procs-2024': 'patches'
 };
 
 const containerVariants = {
@@ -109,7 +109,6 @@ export default function HomePage() {
           </div>
 
           <motion.div variants={itemVariants} className="portrait-card">
-            <div className="portrait-glow" />
             <div className="portrait-image-wrapper">
               <img
                 src="/portrait.webp"
@@ -122,11 +121,15 @@ export default function HomePage() {
               />
             </div>
             <div className="portrait-badge">
-              <Sparkles size={14} aria-hidden="true" />
+              <Microscope size={14} aria-hidden="true" />
               <span>{t('home.profileTitle')}</span>
             </div>
           </motion.div>
         </div>
+
+        <motion.div variants={itemVariants} className="container">
+          <SequenceFigure />
+        </motion.div>
       </motion.section>
 
       <motion.section
@@ -148,7 +151,7 @@ export default function HomePage() {
           <div className="updates-grid">
             {updatesData.map((update) => {
               const contentBlock = (
-                <motion.article variants={itemVariants} className="glass-panel update-card">
+                <motion.article variants={itemVariants} className="panel update-card">
                   <time dateTime={update.dateTime}>{formatPeriod(update.date)}</time>
                   <h3>{content(update.id, 'title', update.title)}</h3>
                   <p>{content(update.id, 'description', update.description)}</p>
@@ -186,7 +189,7 @@ export default function HomePage() {
             <div>
               <span className="section-kicker">{t('home.selectedWorkKicker')}</span>
               <h2 className="section-title">
-                <Cpu size={28} aria-hidden="true" />
+                <Dna size={28} aria-hidden="true" />
                 {t('home.selectedWork')}
               </h2>
               <p className="section-intro">{t('home.selectedWorkIntro')}</p>
@@ -198,19 +201,12 @@ export default function HomePage() {
 
           <div className="research-grid">
             {featuredProjects.map((publication, index) => {
-              const visual = projectVisuals[publication.id] || {
-                number: String(index + 1).padStart(2, '0'),
-                icon: Cpu,
-                className: 'research-visual--speech'
-              };
-              const ProjectIcon = visual.icon;
-
               return (
-                <motion.article key={publication.id} variants={itemVariants} className="research-card glass-panel">
-                  <div className={`research-visual ${visual.className}`} aria-hidden="true">
-                    <span>{visual.number}</span>
-                    <ProjectIcon size={44} strokeWidth={1.5} />
-                  </div>
+                <motion.article key={publication.id} variants={itemVariants} className="research-card panel">
+                  <ResearchVisual
+                    variant={projectVisuals[publication.id]}
+                    number={String(index + 1).padStart(2, '0')}
+                  />
 
                   <div className="research-card-content">
                     <div className="research-meta">
@@ -266,7 +262,7 @@ export default function HomePage() {
             <div className="overview-list">
               {experienceData.slice(0, 2).map((experience) => (
                 <Link key={experience.id} to={`/experience/#${experience.id}`} className="overview-link-card">
-                  <motion.div variants={itemVariants} className="glass-panel">
+                  <motion.div variants={itemVariants} className="panel">
                     <span className="tag">{formatPeriod(experience.period)}</span>
                     <h3>{content(experience.id, 'role', experience.role)}</h3>
                     <div className="card-organization">{experience.organization}</div>
@@ -287,7 +283,7 @@ export default function HomePage() {
 
             {awardsData.slice(0, 1).map((award) => (
               <Link key={award.id} to={`/awards/#${award.id}`} className="overview-link-card">
-                <motion.div variants={itemVariants} className="glass-panel award-preview-card">
+                <motion.div variants={itemVariants} className="panel award-preview-card">
                   <div>
                     <span className="tag">{formatPeriod(award.year)}</span>
                     <h3>{content(award.id, 'title', award.title)}</h3>
@@ -317,7 +313,7 @@ export default function HomePage() {
 
           <div className="education-grid">
             {educationData.map((education) => (
-              <motion.article key={education.id} variants={itemVariants} className="glass-panel education-card">
+              <motion.article key={education.id} variants={itemVariants} className="panel education-card">
                 {education.logo && (
                   <div className="institution-logo-badge">
                     <img

@@ -2,28 +2,26 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, Trophy } from 'lucide-react';
 import { awardsData } from '../data/portfolioData';
+import PageHeader from '../components/PageHeader';
 import { useLanguage } from '../useLanguage';
 
 export default function AwardsPage() {
   const { t, content, formatPeriod } = useLanguage();
   return (
     <div className="page-content container" style={{ paddingTop: '7.5rem', minHeight: '85vh' }}>
-      <div className="mb-6">
-        <span className="tag mb-2">{t('awards.tag')}</span>
-        <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.5rem)', marginBottom: '0.75rem' }}>
-          {t('awards.title')} <span className="text-gradient">{t('awards.titleAccent')}</span>
-        </h1>
-        <p style={{ color: 'var(--text-secondary)', fontSize: '1.15rem', maxWidth: '680px' }}>
-          {t('awards.description')}
-        </p>
-      </div>
+      <PageHeader
+        kicker={t('awards.tag')}
+        title={t('awards.title')}
+        accent={t('awards.titleAccent')}
+        description={t('awards.description')}
+      />
 
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.75rem' }}>
         {awardsData.map((award) => (
           <motion.div 
             key={award.id} 
             id={award.id}
-            className="glass-panel" 
+            className="panel" 
             style={{ padding: '1.5rem' }}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
@@ -32,10 +30,10 @@ export default function AwardsPage() {
             <div className="award-card-layout" style={{ display: 'grid', gridTemplateColumns: award.imageUrl ? 'minmax(0, 1fr) minmax(180px, 260px)' : '1fr', gap: '1.5rem', alignItems: 'center' }}>
               <div>
                 <div className="flex items-center gap-2 mb-3" style={{ flexWrap: 'wrap' }}>
-                  <span className="tag" style={{ background: 'rgba(5, 150, 105, 0.08)', color: 'var(--accent-purple)', borderColor: 'rgba(5, 150, 105, 0.2)' }}>
+                  <span className="tag">
                     {formatPeriod(award.year)}
                   </span>
-                  <span className="tag">{content(award.id, 'organization', award.organization)}</span>
+                  <span className="tag tag--plain">{content(award.id, 'organization', award.organization)}</span>
                 </div>
 
                 <h2 style={{ fontSize: '1.3rem', marginBottom: '0.75rem', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
@@ -62,7 +60,7 @@ export default function AwardsPage() {
               </div>
 
               {award.imageUrl && (
-                <div style={{ padding: '0.5rem', borderRadius: '14px', background: 'var(--glass-bg)', border: '1px solid var(--glass-border)' }}>
+                <div style={{ padding: '0.5rem', borderRadius: '14px', background: 'var(--surface)', border: '1px solid var(--border)' }}>
                   <img
                     src={award.imageUrl}
                     alt={content(award.id, 'title', award.title)}

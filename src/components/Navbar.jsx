@@ -3,6 +3,7 @@ import { NavLink, Link } from 'react-router-dom';
 import { Sun, Moon, Monitor, Menu, X } from 'lucide-react';
 import { languages } from '../languageConfig';
 import { useLanguage } from '../useLanguage';
+import { BrandSequence } from './Peptide';
 
 export default function Navbar({ theme, themePreference = 'system', systemTheme = 'light', cycleTheme, toggleTheme }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -32,23 +33,10 @@ export default function Navbar({ theme, themePreference = 'system', systemTheme 
   return (
     <nav className="navbar" aria-label={t('controls.primaryNavigation')}>
       <div className="container flex items-center" style={{ justifyContent: 'space-between' }}>
-        <Link 
-          to="/" 
-          onClick={closeMobile}
-          style={{ 
-            fontFamily: 'var(--font-display)', 
-            fontWeight: 800, 
-            fontSize: '1.25rem', 
-            letterSpacing: '-0.02em', 
-            color: 'var(--text-primary)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '2px'
-          }}
-        >
-          TAN THINH<span style={{ color: 'var(--accent-purple)' }}>.</span>
+        <Link to="/" onClick={closeMobile} className="brand" aria-label="Tan Thinh">
+          <BrandSequence />
         </Link>
-        
+
         {/* Desktop Navigation */}
         <div className="flex items-center gap-4 desktop-nav">
           <div className="nav-links flex gap-1">
@@ -118,7 +106,7 @@ export default function Navbar({ theme, themePreference = 'system', systemTheme 
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div id="mobile-navigation" className="mobile-drawer glass-panel" style={{ margin: '0.75rem 1.5rem', padding: '1rem' }}>
+        <div id="mobile-navigation" className="mobile-drawer panel" style={{ margin: '0.75rem 1.5rem', padding: '1rem' }}>
           <div className="flex" style={{ flexDirection: 'column', gap: '0.5rem' }}>
             <NavLink to="/" end onClick={closeMobile} className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
               {t('nav.home')}
