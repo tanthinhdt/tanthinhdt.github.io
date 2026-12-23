@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../useLanguage';
+import HelixViewer from './HelixViewer';
 
 // "TANTHINH" reads as a valid peptide in one-letter amino-acid code.
 const residueTypes = {
@@ -95,6 +96,8 @@ export function SequenceFigure() {
       </div>
 
       <HelicalWheel label={t('figure.wheel')} />
+
+      <HelixViewer />
     </figure>
   );
 }

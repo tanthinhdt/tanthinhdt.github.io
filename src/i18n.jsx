@@ -23,6 +23,7 @@ const translations = {
       experience: 'Experience', awards: 'Awards', details: 'Details', visitorMap: 'Visitors by Country',
       grade: 'Grade:', interest1: 'Anticancer Peptides', interest2: 'Peptide Prediction', interest3: 'Medical Imaging', interest4: 'Biomedical AI', visitors: 'Visitors around the world', visitorsLabel: 'World map showing visitor countries', countryList: 'Visitor countries ranked by visitors', conference: 'Conference', journal: 'Journal'
     },
+    viewer: { title: '3D model', spin: 'Spin', labels: 'Labels', reset: 'Reset view', loading: 'Loading 3D model…', unavailable: '3D view is not available in this browser.', alt: 'Interactive 3D model of an idealized alpha-helix of TANTHINH. Residues are coloured by class and labelled T1 to H8.', caption: 'Idealized α-helix (φ −57°, ψ −47° for every residue), not an experimental structure or a prediction. A free 8-residue peptide is usually disordered. Dashed lines are backbone hydrogen bonds between residue i and i+4. Drag to rotate.' },
     figure: { kicker: 'Sequence view', caption: 'My name, Tan Thinh, written in one-letter amino-acid code.', hydrophobic: 'Hydrophobic', polar: 'Polar uncharged', basic: 'Basic', wheel: 'Helical wheel of the eight residues TANTHINH, placed 100 degrees apart' },
     experience: {
       tag: 'Career & Experience', title: 'Professional', titleAccent: 'Experience',
@@ -81,6 +82,7 @@ const translations = {
       experience: 'Kinh nghiệm', awards: 'Giải thưởng', details: 'Chi tiết', visitorMap: 'Khách truy cập theo quốc gia',
       grade: 'Xếp loại:', interest1: 'Peptide kháng ung thư', interest2: 'Dự đoán peptide', interest3: 'Ảnh y sinh', interest4: 'AI y sinh', visitors: 'Khách truy cập trên toàn thế giới', visitorsLabel: 'Bản đồ thế giới thể hiện các quốc gia của khách truy cập', countryList: 'Các quốc gia được xếp hạng theo số khách', conference: 'Hội nghị', journal: 'Tạp chí'
     },
+    viewer: { title: 'Mô hình 3D', spin: 'Xoay', labels: 'Nhãn', reset: 'Đặt lại góc nhìn', loading: 'Đang tải mô hình 3D…', unavailable: 'Trình duyệt này không hỗ trợ khung nhìn 3D.', alt: 'Mô hình 3D tương tác của chuỗi xoắn α lý tưởng TANTHINH. Các gốc được tô màu theo nhóm và gắn nhãn từ T1 đến H8.', caption: 'Xoắn α lý tưởng (φ −57°, ψ −47° cho mọi gốc), không phải cấu trúc thực nghiệm hay dự đoán. Peptide 8 gốc tự do thường không có cấu trúc cố định. Các đường đứt nét là liên kết hydro của khung chính giữa gốc i và i+4. Kéo chuột để xoay.' },
     figure: { kicker: 'Trình tự', caption: 'Tên tôi, Tan Thinh, viết bằng mã amino acid một chữ cái.', hydrophobic: 'Kỵ nước', polar: 'Phân cực không tích điện', basic: 'Tính bazơ', wheel: 'Biểu đồ bánh xe xoắn của tám gốc TANTHINH, cách nhau 100 độ' },
     experience: {
       tag: 'Sự nghiệp & Kinh nghiệm', title: 'Kinh nghiệm', titleAccent: 'chuyên môn',
@@ -139,6 +141,7 @@ const translations = {
       experience: '경력', awards: '수상', details: '자세히', visitorMap: '국가별 방문자',
       grade: '성적:', interest1: '항암 펩타이드', interest2: '펩타이드 예측', interest3: '의료 영상', interest4: '바이오메디컬 AI', visitors: '전 세계 방문자', visitorsLabel: '방문 국가를 보여주는 세계 지도', countryList: '방문자 수 기준 국가 순위', conference: '학술대회', journal: '저널'
     },
+    viewer: { title: '3D 모델', spin: '회전', labels: '라벨', reset: '시점 초기화', loading: '3D 모델을 불러오는 중…', unavailable: '이 브라우저에서는 3D 보기를 사용할 수 없습니다.', alt: '이상적인 α-나선으로 만든 TANTHINH의 대화형 3D 모델입니다. 잔기는 종류별로 색을 입히고 T1부터 H8까지 표시했습니다.', caption: '이상적인 α-나선 모델(모든 잔기에서 φ −57°, ψ −47°)이며 실험으로 얻은 구조나 예측이 아닙니다. 자유 상태의 8잔기 펩타이드는 보통 일정한 구조를 갖지 않습니다. 점선은 잔기 i와 i+4 사이의 주쇄 수소 결합입니다. 드래그하여 회전하세요.' },
     figure: { kicker: '서열 보기', caption: '제 이름 Tan Thinh를 아미노산 한 글자 코드로 표기했습니다.', hydrophobic: '소수성', polar: '극성 비전하', basic: '염기성', wheel: '100도 간격으로 배치한 8개 잔기 TANTHINH의 나선 바퀴 그림' },
     experience: {
       tag: '경력 및 경험', title: '전문', titleAccent: '경력',
