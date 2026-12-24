@@ -273,5 +273,13 @@ export const awardsData = [
     year: "Jul 2018",
     description: "Won a bronze medal in Physics at the 5th Southern Summer Camp (Trại hè Phương Nam) in Kien Giang, as a student at Tien Giang High School for the Gifted.",
     imageUrl: publicAsset("awards/southern-summer-camp-physics-bronze-medal-2018.jpg")
+  },
+  {
+    id: "award-30-4-olympic-physics-bronze-2018",
+    title: "Bronze Medal in Physics, 30/4 Olympic Competition 2018",
+    organization: "Le Hong Phong High School for the Gifted, Ho Chi Minh City",
+    year: "Apr 2018",
+    description: "Won a bronze medal in Physics at the 24th 30/4 Olympic Competition (Kỳ thi Olympic 30/4).",
+    imageUrl: publicAsset("awards/30-4-olympic-physics-bronze-medal-2018.jpg")
   }
 ];
