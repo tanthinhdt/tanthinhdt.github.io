@@ -261,6 +261,33 @@ export const awardsData = [
     sourceUrl: "https://www.facebook.com/srofptuhcmc/posts/542707318585556/"
   },
   {
+    id: "award-fptu-excellent-student-fall-2023",
+    title: "Excellent Student of Semester, Fall 2023",
+    organization: "FPT University",
+    year: "Feb 2024",
+    description: "Received a Certificate of Merit from FPT University as an Excellent Student of the Fall 2023 semester.",
+    imageUrl: publicAsset("awards/fpt-university-excellent-student-fall-2023.jpg"),
+    fullImageUrl: publicAsset("awards/fpt-university-excellent-student-fall-2023-large.jpg")
+  },
+  {
+    id: "award-fptu-excellent-student-spring-2023",
+    title: "Excellent Student of Semester, Spring 2023",
+    organization: "FPT University",
+    year: "Jun 2023",
+    description: "Received a Certificate of Merit from FPT University as an Excellent Student of the Spring 2023 semester.",
+    imageUrl: publicAsset("awards/fpt-university-excellent-student-spring-2023.jpg"),
+    fullImageUrl: publicAsset("awards/fpt-university-excellent-student-spring-2023-large.jpg")
+  },
+  {
+    id: "award-fptu-excellent-student-summer-2022",
+    title: "Excellent Student of Semester, Summer 2022",
+    organization: "FPT University",
+    year: "Nov 2022",
+    description: "Received a Certificate of Merit from FPT University as an Excellent Student of the Summer 2022 semester.",
+    imageUrl: publicAsset("awards/fpt-university-excellent-student-summer-2022.jpg"),
+    fullImageUrl: publicAsset("awards/fpt-university-excellent-student-summer-2022-large.jpg")
+  },
+  {
     id: "award-fptu-full-scholarship-2020",
     title: "Full Scholarship",
     organization: "FPT University",
