@@ -444,6 +444,47 @@ export const credentialsData = [
     verifyUrl: "https://coursera.org/verify/4GWNLR96MPZQ"
   },
   {
+    id: "credential-academic-skills",
+    title: "Academic Skills for University Success",
+    issuer: "The University of Sydney",
+    year: "Jun 2021",
+    description: "Coursera Specialization of 5 courses on digital literacy, problem-solving, critical thinking, and communication for university study.",
+    previewUrl: publicAsset("certificates/soft-skills/academic-skills-for-university-success.jpg"),
+    verifyUrl: "https://coursera.org/verify/specialization/B6CV836C3Q9B",
+    courses: [
+      {
+        title: "Information & Digital Literacy for University Success",
+        year: "May 2021",
+        previewUrl: publicAsset("certificates/soft-skills/information-and-digital-literacy-for-university-success.jpg"),
+        verifyUrl: "https://coursera.org/verify/V69QZ8ACAVXW"
+      },
+      {
+        title: "Problem-Solving Skills for University Success",
+        year: "May 2021",
+        previewUrl: publicAsset("certificates/soft-skills/problem-solving-skills-for-university-success.jpg"),
+        verifyUrl: "https://coursera.org/verify/4YQ3GV78Y2M6"
+      },
+      {
+        title: "Critical Thinking Skills for University Success",
+        year: "Jun 2021",
+        previewUrl: publicAsset("certificates/soft-skills/critical-thinking-skills-for-university-success.jpg"),
+        verifyUrl: "https://coursera.org/verify/4J66LDQLUGHW"
+      },
+      {
+        title: "Communication Skills for University Success",
+        year: "Jun 2021",
+        previewUrl: publicAsset("certificates/soft-skills/communication-skills-for-university-success.jpg"),
+        verifyUrl: "https://coursera.org/verify/VS93CQDVCBAK"
+      },
+      {
+        title: "Academic Skills for University Success: Capstone",
+        year: "Jun 2021",
+        previewUrl: publicAsset("certificates/soft-skills/academic-skills-for-university-success-capstone.jpg"),
+        verifyUrl: "https://coursera.org/verify/7B3KN5A7ZYWB"
+      }
+    ]
+  },
+  {
     id: "credential-tensorflow",
     title: "Introduction to TensorFlow for Artificial Intelligence, Machine Learning, and Deep Learning",
     issuer: "DeepLearning.AI",
