@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, FileText, ZoomIn } from 'lucide-react';
+import { Award, ExternalLink, FileText, ZoomIn } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { credentialsData } from '../data/portfolioData';
 import ImageViewer from '../components/ImageViewer';
@@ -9,14 +9,14 @@ import { useLanguage } from '../useLanguage';
 
 export default function CredentialsPage() {
   const { t, content, formatPeriod } = useLanguage();
-  const [openCredential, setOpenCredential] = useState(null);
+  const [openCertificate, setOpenCertificate] = useState(null);
 
-  // A plain click opens the certificate on the page; the link to the PDF still
+  // A plain click opens the certificate on the page; the link to the file still
   // serves modified clicks and visitors without JavaScript.
-  const viewCertificate = (event, credential) => {
+  const viewCertificate = (event, src, title) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    setOpenCredential(credential);
+    setOpenCertificate({ src, title });
   };
 
   return (
@@ -45,7 +45,7 @@ export default function CredentialsPage() {
             </div>
 
             <h2 style={{ fontSize: '1.4rem', marginBottom: '0.75rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Award size={22} style={{ color: 'var(--accent-purple)' }} />
+              <Award size={22} style={{ color: 'var(--accent-purple)', flexShrink: 0 }} />
               {content(credential.id, 'title', credential.title)}
             </h2>
 
@@ -61,19 +61,52 @@ export default function CredentialsPage() {
               </div>
             )}
 
-            {(credential.fileUrl || credential.experienceId) && (
+            {credential.courses && (
+              <details className="credential-courses" open={!credential.previewUrl}>
+                <summary>{t('credentials.courses')} ({credential.courses.length})</summary>
+                <ul>
+                  {credential.courses.map((course) => (
+                    <li key={course.previewUrl}>
+                      <a href={course.previewUrl} onClick={(event) => viewCertificate(event, course.previewUrl, course.title)}>
+                        {course.title}
+                      </a>
+                      <span className="credential-courses__meta">
+                        {formatPeriod(course.year)}
+                        {course.verifyUrl && (
+                          <a href={course.verifyUrl} target="_blank" rel="noreferrer" aria-label={`${t('credentials.verify')}: ${course.title}`}>
+                            {t('credentials.verifyCourse')} <ExternalLink size={13} aria-hidden="true" />
+                          </a>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+
+            {(credential.previewUrl || credential.experienceId) && (
               <div className="flex gap-2" style={{ flexWrap: 'wrap' }}>
+                {credential.previewUrl && (
+                  <a
+                    className="btn-primary"
+                    href={credential.fileUrl ?? credential.previewUrl}
+                    onClick={(event) => viewCertificate(event, credential.previewUrl, content(credential.id, 'title', credential.title))}
+                  >
+                    <ZoomIn size={16} />
+                    {t('credentials.certificate')}
+                  </a>
+                )}
                 {credential.fileUrl && (
-                  <>
-                    <a className="btn-primary" href={credential.fileUrl} onClick={(event) => viewCertificate(event, credential)}>
-                      <ZoomIn size={16} />
-                      {t('credentials.certificate')}
-                    </a>
-                    <a className="btn-secondary" href={credential.fileUrl} download>
-                      <FileText size={16} />
-                      {t('credentials.download')}
-                    </a>
-                  </>
+                  <a className="btn-secondary" href={credential.fileUrl} download>
+                    <FileText size={16} />
+                    {t('credentials.download')}
+                  </a>
+                )}
+                {credential.verifyUrl && (
+                  <a className="btn-secondary" href={credential.verifyUrl} target="_blank" rel="noreferrer">
+                    <ExternalLink size={16} />
+                    {t('credentials.verify')}
+                  </a>
                 )}
                 {credential.experienceId && (
                   <Link className="btn-secondary" to={`/experience/#${credential.experienceId}`}>
@@ -86,11 +119,11 @@ export default function CredentialsPage() {
         ))}
       </div>
 
-      {openCredential && (
+      {openCertificate && (
         <ImageViewer
-          src={openCredential.previewUrl}
-          alt={content(openCredential.id, 'title', openCredential.title)}
-          onClose={() => setOpenCredential(null)}
+          src={openCertificate.src}
+          alt={openCertificate.title}
+          onClose={() => setOpenCertificate(null)}
         />
       )}
     </div>

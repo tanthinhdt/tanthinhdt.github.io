@@ -48,7 +48,7 @@ const translations = {
     credentials: {
       tag: 'Credentials', title: 'Professional', titleAccent: 'Credentials',
       description: 'Certificates and credentials that document my professional training and experience.',
-      certificate: 'View Certificate', download: 'Download PDF', experience: 'View Related Experience'
+      certificate: 'View Certificate', download: 'Download PDF', experience: 'View Related Experience', courses: 'Courses', verify: 'Verify on Coursera', verifyCourse: 'Verify'
     },
     footer: { rights: 'All rights reserved.' },
     labels: { Freelance: 'Freelance', Contract: 'Contract', Apprenticeship: 'Apprenticeship', Remote: 'Remote' },
@@ -108,7 +108,7 @@ const translations = {
     credentials: {
       tag: 'Chứng chỉ', title: 'Chứng chỉ', titleAccent: 'chuyên môn',
       description: 'Các chứng chỉ ghi nhận quá trình đào tạo và kinh nghiệm chuyên môn của tôi.',
-      certificate: 'Xem chứng chỉ', download: 'Tải PDF', experience: 'Xem kinh nghiệm liên quan'
+      certificate: 'Xem chứng chỉ', download: 'Tải PDF', experience: 'Xem kinh nghiệm liên quan', courses: 'Khóa học', verify: 'Xác minh trên Coursera', verifyCourse: 'Xác minh'
     },
     footer: { rights: 'Bảo lưu mọi quyền.' },
     labels: { Freelance: 'Tự do', Contract: 'Hợp đồng', Apprenticeship: 'Học việc', Remote: 'Từ xa' },
@@ -168,7 +168,7 @@ const translations = {
     credentials: {
       tag: '자격증', title: '전문', titleAccent: '자격증',
       description: '전문 교육 및 경험을 증명하는 자격증과 인증서입니다.',
-      certificate: '인증서 보기', download: 'PDF 다운로드', experience: '관련 경력 보기'
+      certificate: '인증서 보기', download: 'PDF 다운로드', experience: '관련 경력 보기', courses: '강좌', verify: 'Coursera에서 확인', verifyCourse: '확인'
     },
     footer: { rights: '모든 권리 보유.' },
     labels: { Freelance: '프리랜서', Contract: '계약직', Apprenticeship: '견습', Remote: '원격' },
@@ -205,6 +205,17 @@ const contentTranslations = {
     'credential-isico-2023': { title: 'Chứng nhận hội nghị ISICO 2023', description: 'Chứng nhận hội nghị liên quan đến bài báo “Nhận dạng cây thuốc dựa trên Vision Transformer và BEiT.”' },
     'credential-ielts-2024': { title: 'International English Language Testing System (IELTS)', description: 'Điểm tổng: 7.5.' },
     'credential-fptu-ai-engineer': { title: 'Chứng nhận học việc Kỹ sư AI', issuer: 'Đại học FPT', description: 'Chứng nhận do Đại học FPT cấp sau khi hoàn thành chương trình học việc Kỹ sư AI tại Gradients Technologies Joint Stock Company.' },
+    'credential-hugging-face-agents': { description: 'Chứng nhận Certificate of Excellence sau khi hoàn thành khóa học Hugging Face Agents Course.' },
+    'credential-pytorch-basics': { description: 'Chứng nhận hoàn thành một dự án trực tuyến trên Coursera.' },
+    'credential-certnexus-ceet': { description: 'Chứng chỉ chuyên môn (Professional Certificate) trên Coursera về đạo đức công nghệ ứng dụng, gồm 6 khóa học. Chứng chỉ này khác với chứng chỉ ngành CET-110.' },
+    'credential-ai-foundations': { description: 'Chương trình Specialization trên Coursera gồm 3 khóa học về khái niệm và ứng dụng AI, cùng cách xây dựng chatbot với IBM Watson.' },
+    'credential-python-for-everybody': { issuer: 'Đại học Michigan', description: 'Chương trình Specialization trên Coursera gồm 5 khóa học về lập trình Python: cấu trúc dữ liệu, dữ liệu web, cơ sở dữ liệu và trực quan hóa dữ liệu.' },
+    'credential-computer-communications': { issuer: 'Hệ thống Đại học Colorado', description: 'Chương trình Specialization trên Coursera gồm 4 khóa học về kiến trúc mạng, thiết kế giao thức và TCP/IP.' },
+    'credential-web-design-for-everybody': { issuer: 'Đại học Michigan', description: 'Chương trình Specialization trên Coursera gồm 5 khóa học về HTML5, CSS3, JavaScript và thiết kế web đáp ứng, dễ tiếp cận.' },
+    'credential-neural-networks': { description: 'Chứng nhận hoàn thành một khóa học trực tuyến trên Coursera.' },
+    'credential-tensorflow': { description: 'Chứng nhận hoàn thành một khóa học trực tuyến trên Coursera.' },
+    'credential-machine-learning-python': { description: 'Chứng nhận hoàn thành một khóa học trực tuyến trên Coursera.' },
+    'credential-mathematics-ml': { description: 'Hoàn thành 2 khóa học trên Coursera về đại số tuyến tính và giải tích nhiều biến.' },
     'edu-2': { degree: 'Thạc sĩ và Tiến sĩ liên thông', institution: 'Đại học Sungkyunkwan', details: 'Chuyên ngành: Công nghệ sinh học tích hợp.', grade: 'Đang theo học' },
     'edu-1': { degree: 'Bằng cử nhân', institution: 'Đại học FPT', details: 'Chuyên ngành: Trí tuệ nhân tạo.', grade: 'Xuất sắc' },
     'update-cbbl-2025': { title: 'Gia nhập CBBL tại Đại học Sungkyunkwan', description: 'Bắt đầu chương trình Thạc sĩ–Tiến sĩ liên thông, tập trung vào nghiên cứu peptide và ảnh y sinh bằng tin sinh học và AI.' },
@@ -247,6 +258,17 @@ const contentTranslations = {
     'credential-isico-2023': { title: 'ISICO 2023 학술대회 인증서', description: '“Vision Transformer와 BEiT 기반 약용 식물 인식” 논문과 관련된 학술대회 인증서입니다.' },
     'credential-ielts-2024': { title: 'International English Language Testing System (IELTS)', description: '종합 밴드 점수: 7.5.' },
     'credential-fptu-ai-engineer': { title: 'AI 엔지니어 견습 인증서', issuer: 'FPT 대학교', description: 'Gradients Technologies Joint Stock Company에서 AI 엔지니어 견습 과정을 수료하여 FPT 대학교에서 발급한 인증서입니다.' },
+    'credential-hugging-face-agents': { description: 'Hugging Face Agents Course를 수료하고 받은 Certificate of Excellence입니다.' },
+    'credential-pytorch-basics': { description: 'Coursera 온라인 프로젝트 수료증입니다.' },
+    'credential-certnexus-ceet': { description: '응용 기술 윤리를 다루는 6개 강좌로 구성된 Coursera 전문 자격증(Professional Certificate)입니다. CET-110 업계 자격증과는 별개입니다.' },
+    'credential-ai-foundations': { description: 'AI 개념과 활용, IBM Watson 챗봇 구축을 다루는 3개 강좌로 구성된 Coursera 전문 과정(Specialization)입니다.' },
+    'credential-python-for-everybody': { issuer: '미시간 대학교', description: '자료 구조, 웹 데이터, 데이터베이스, 데이터 시각화 등 Python 프로그래밍을 다루는 5개 강좌로 구성된 Coursera 전문 과정(Specialization)입니다.' },
+    'credential-computer-communications': { issuer: '콜로라도 대학교 시스템', description: '네트워크 구조, 프로토콜 설계, TCP/IP를 다루는 4개 강좌로 구성된 Coursera 전문 과정(Specialization)입니다.' },
+    'credential-web-design-for-everybody': { issuer: '미시간 대학교', description: 'HTML5, CSS3, JavaScript와 반응형·접근성 웹 디자인을 다루는 5개 강좌로 구성된 Coursera 전문 과정(Specialization)입니다.' },
+    'credential-neural-networks': { description: 'Coursera 온라인 강좌 수료증입니다.' },
+    'credential-tensorflow': { description: 'Coursera 온라인 강좌 수료증입니다.' },
+    'credential-machine-learning-python': { description: 'Coursera 온라인 강좌 수료증입니다.' },
+    'credential-mathematics-ml': { issuer: '임페리얼 칼리지 런던', description: '선형대수와 다변수 미적분을 다루는 Coursera 강좌 2개를 수료했습니다.' },
     'edu-2': { degree: '석사·박사 통합 과정', institution: '성균관대학교', details: '전공: 융합생명공학.', grade: '재학 중' },
     'edu-1': { degree: '학사 학위', institution: 'FPT 대학교', details: '전공: 인공지능.', grade: '최우수' },
     'update-cbbl-2025': { title: '성균관대학교 CBBL 합류', description: '바이오인포매틱스와 AI를 활용한 펩타이드 연구 및 의료 영상을 중심으로 석사·박사 통합 과정을 시작했습니다.' },

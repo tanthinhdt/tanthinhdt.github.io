@@ -224,6 +224,263 @@ export const credentialsData = [
     fileUrl: publicAsset("certificates/fpt-university-ai-engineer-apprenticeship-2023.pdf"),
     previewUrl: publicAsset("certificates/fpt-university-ai-engineer-apprenticeship-2023.jpg"),
     experienceId: "exp-gradients-ai-engineer"
+  },
+  {
+    id: "credential-hugging-face-agents",
+    title: "Hugging Face Agents Course",
+    issuer: "Hugging Face",
+    year: "Jun 2025",
+    description: "Certificate of Excellence for completing the Hugging Face Agents Course.",
+    fileUrl: publicAsset("certificates/techs/hugging-face-agents-course.pdf"),
+    previewUrl: publicAsset("certificates/techs/hugging-face-agents-course.jpg")
+  },
+  {
+    id: "credential-pytorch-basics",
+    title: "The Pytorch basics you need to start your ML projects",
+    issuer: "Coursera Project Network",
+    year: "Mar 2023",
+    description: "Project certificate for completing an online project on Coursera.",
+    previewUrl: publicAsset("certificates/techs/the-pytorch-basics-you-need-to-start-your-ml-projects.jpg")
+  },
+  {
+    id: "credential-certnexus-ceet",
+    title: "CertNexus Certified Ethical Emerging Technologist",
+    issuer: "CertNexus",
+    year: "Feb 2023",
+    description: "Coursera Professional Certificate in applied technology ethics, made up of 6 courses. It is separate from the CET-110 industry certification.",
+    previewUrl: publicAsset("certificates/techs/certnexus-certified-ethical-emerging-technologist.jpg"),
+    verifyUrl: "https://coursera.org/verify/professional-cert/W9VJAD5BB5X6",
+    courses: [
+      {
+        title: "Promote the Ethical Use of Data-Driven Technologies",
+        year: "Jan 2023",
+        previewUrl: publicAsset("certificates/techs/promote-the-ethical-use-of-data-driven-technologies.jpg"),
+        verifyUrl: "https://coursera.org/verify/ZPLCTYB42D3W"
+      },
+      {
+        title: "Turn Ethical Frameworks into Actionable Steps",
+        year: "Feb 2023",
+        previewUrl: publicAsset("certificates/techs/turn-ethical-frameworks-into-actionable-steps.jpg"),
+        verifyUrl: "https://coursera.org/verify/5U5ZKNVAF2CZ"
+      },
+      {
+        title: "Detect and Mitigate Ethical Risks",
+        year: "Feb 2023",
+        previewUrl: publicAsset("certificates/techs/detect-and-mitigate-ethical-risks.jpg"),
+        verifyUrl: "https://coursera.org/verify/PG7E7W8Q4VRD"
+      },
+      {
+        title: "Communicate Effectively about Ethical Challenges in Data-Driven Technologies",
+        year: "Feb 2023",
+        previewUrl: publicAsset("certificates/techs/communicate-effectively-about-ethical-challenges-in-data-driven-technologies.jpg"),
+        verifyUrl: "https://coursera.org/verify/KRYHMGLCQYNL"
+      },
+      {
+        title: "Create and Lead an Ethical Data-Driven Organization",
+        year: "Feb 2023",
+        previewUrl: publicAsset("certificates/techs/create-and-lead-an-ethical-data-driven-organization.jpg"),
+        verifyUrl: "https://coursera.org/verify/K9TLZUBFVMLN"
+      },
+      {
+        title: "Preparing for Your CertNexus Certification Exam",
+        year: "Feb 2023",
+        previewUrl: publicAsset("certificates/techs/preparing-for-your-certnexus-certification-exam.jpg"),
+        verifyUrl: "https://coursera.org/verify/VMW7S8H9NJZE"
+      }
+    ]
+  },
+  {
+    id: "credential-ai-foundations",
+    title: "AI Foundations for Everyone",
+    issuer: "IBM Skills Network",
+    year: "May 2022",
+    description: "Coursera Specialization of 3 courses on AI concepts, applications, and building chatbots with IBM Watson.",
+    previewUrl: publicAsset("certificates/techs/ai-foundations-for-everyone.jpg"),
+    verifyUrl: "https://coursera.org/verify/specialization/4YZWLJGC7TV6",
+    courses: [
+      {
+        title: "Introduction to Artificial Intelligence (AI)",
+        year: "May 2022",
+        previewUrl: publicAsset("certificates/techs/introduction-to-artificial-intelligence.jpg"),
+        verifyUrl: "https://coursera.org/verify/BDHLRCBETCZX"
+      },
+      {
+        title: "Getting Started with AI using IBM Watson",
+        year: "May 2022",
+        previewUrl: publicAsset("certificates/techs/getting-started-with-ai-using-ibm-watson.jpg")
+      },
+      {
+        title: "Building AI Powered Chatbots Without Programming",
+        year: "May 2022",
+        previewUrl: publicAsset("certificates/techs/building-ai-powered-chatbots-without-programming.jpg"),
+        verifyUrl: "https://coursera.org/verify/RS8GFLTGMKN4"
+      }
+    ]
+  },
+  {
+    id: "credential-python-for-everybody",
+    title: "Python for Everybody",
+    issuer: "University of Michigan",
+    year: "Mar 2022",
+    description: "Coursera Specialization of 5 courses on Python programming, covering data structures, web data, databases, and data visualization.",
+    previewUrl: publicAsset("certificates/techs/python-for-everybody.jpg"),
+    verifyUrl: "https://coursera.org/verify/specialization/YYU7YRRKWNAU",
+    courses: [
+      {
+        title: "Programming for Everybody (Getting Started with Python)",
+        year: "May 2021",
+        previewUrl: publicAsset("certificates/techs/programming-for-everybody-getting-started-with-python.jpg"),
+        verifyUrl: "https://coursera.org/verify/XHGK2ER9A9HG"
+      },
+      {
+        title: "Python Data Structures",
+        year: "Jan 2022",
+        previewUrl: publicAsset("certificates/techs/python-data-structures.jpg"),
+        verifyUrl: "https://coursera.org/verify/LWN237GDHPTV"
+      },
+      {
+        title: "Using Python to Access Web Data",
+        year: "Feb 2022",
+        previewUrl: publicAsset("certificates/techs/using-python-to-access-web-data.jpg"),
+        verifyUrl: "https://coursera.org/verify/ZCDCR9QT44R7"
+      },
+      {
+        title: "Using Databases with Python",
+        year: "Mar 2022",
+        previewUrl: publicAsset("certificates/techs/using-databases-with-python.jpg"),
+        verifyUrl: "https://coursera.org/verify/Y5G5B7GKKJR6"
+      },
+      {
+        title: "Capstone: Retrieving, Processing, and Visualizing Data with Python",
+        year: "Feb 2022",
+        previewUrl: publicAsset("certificates/techs/capstone-retrieving-processing-and-visualizing-data-with-python.jpg"),
+        verifyUrl: "https://coursera.org/verify/LBX6PVGRRNME"
+      }
+    ]
+  },
+  {
+    id: "credential-computer-communications",
+    title: "Computer Communications",
+    issuer: "University of Colorado System",
+    year: "Oct 2021",
+    description: "Coursera Specialization of 4 courses on network architectures, protocol design, and TCP/IP.",
+    previewUrl: publicAsset("certificates/techs/computer-communications.jpg"),
+    verifyUrl: "https://coursera.org/verify/specialization/78M235DEB3AN",
+    courses: [
+      {
+        title: "Fundamentals of Network Communication",
+        year: "Sep 2021",
+        previewUrl: publicAsset("certificates/techs/fundamentals-of-network-communication.jpg"),
+        verifyUrl: "https://coursera.org/verify/7XBEHB53RXQY"
+      },
+      {
+        title: "Peer-to-Peer Protocols and Local Area Networks",
+        year: "Oct 2021",
+        previewUrl: publicAsset("certificates/techs/peer-to-peer-protocols-and-local-area-networks.jpg"),
+        verifyUrl: "https://coursera.org/verify/8JSJ35HPWXEV"
+      },
+      {
+        title: "Packet Switching Networks and Algorithms",
+        year: "Oct 2021",
+        previewUrl: publicAsset("certificates/techs/packet-switching-networks-and-algorithms.jpg"),
+        verifyUrl: "https://coursera.org/verify/4HKCGLBTFPJ9"
+      },
+      {
+        title: "TCP/IP and Advanced Topics",
+        year: "Oct 2021",
+        previewUrl: publicAsset("certificates/techs/tcp-ip-and-advanced-topics.jpg"),
+        verifyUrl: "https://coursera.org/verify/SURQ2Z878ZK7"
+      }
+    ]
+  },
+  {
+    id: "credential-web-design-for-everybody",
+    title: "Web Design for Everybody: Basics of Web Development & Coding",
+    issuer: "University of Michigan",
+    year: "Aug 2021",
+    description: "Coursera Specialization of 5 courses on HTML5, CSS3, JavaScript, and responsive, accessible web design.",
+    previewUrl: publicAsset("certificates/techs/web-design-for-everybody-basics-of-web-development-and-coding.jpg"),
+    verifyUrl: "https://coursera.org/verify/specialization/WUVJJFE3ZEPW",
+    courses: [
+      {
+        title: "Introduction to HTML5",
+        year: "Aug 2021",
+        previewUrl: publicAsset("certificates/techs/introduction-to-html5.jpg"),
+        verifyUrl: "https://coursera.org/verify/REVGF6P8BXJC"
+      },
+      {
+        title: "Introduction to CSS3",
+        year: "Aug 2021",
+        previewUrl: publicAsset("certificates/techs/introduction-to-css3.jpg"),
+        verifyUrl: "https://coursera.org/verify/3VMY6QULRVG4"
+      },
+      {
+        title: "Interactivity with JavaScript",
+        year: "Aug 2021",
+        previewUrl: publicAsset("certificates/techs/interactivity-with-javascript.jpg"),
+        verifyUrl: "https://coursera.org/verify/VN4XE6H3TS9S"
+      },
+      {
+        title: "Advanced Styling with Responsive Design",
+        year: "Aug 2021",
+        previewUrl: publicAsset("certificates/techs/advanced-styling-with-responsive-design.jpg"),
+        verifyUrl: "https://coursera.org/verify/VFJK8UYCTFZZ"
+      },
+      {
+        title: "Web Design for Everybody Capstone",
+        year: "Aug 2021",
+        previewUrl: publicAsset("certificates/techs/web-design-for-everybody-capstone.jpg"),
+        verifyUrl: "https://coursera.org/verify/R4V6D494MRML"
+      }
+    ]
+  },
+  {
+    id: "credential-neural-networks",
+    title: "Neural Networks and Deep Learning",
+    issuer: "DeepLearning.AI",
+    year: "Jun 2021",
+    description: "Course certificate for completing an online course on Coursera.",
+    previewUrl: publicAsset("certificates/techs/neural-networks-and-deep-learning.jpg"),
+    verifyUrl: "https://coursera.org/verify/4GWNLR96MPZQ"
+  },
+  {
+    id: "credential-tensorflow",
+    title: "Introduction to TensorFlow for Artificial Intelligence, Machine Learning, and Deep Learning",
+    issuer: "DeepLearning.AI",
+    year: "Jun 2021",
+    description: "Course certificate for completing an online course on Coursera.",
+    previewUrl: publicAsset("certificates/techs/introduction-to-tensorflow-for-artificial-intelligence-machine-learning-and-deep-learning.jpg"),
+    verifyUrl: "https://coursera.org/verify/N5VRTZ9CQNXG"
+  },
+  {
+    id: "credential-machine-learning-python",
+    title: "Machine Learning with Python",
+    issuer: "IBM Skills Network",
+    year: "Jun 2021",
+    description: "Course certificate for completing an online course on Coursera.",
+    previewUrl: publicAsset("certificates/techs/machine-learning-with-python.jpg"),
+    verifyUrl: "https://coursera.org/verify/PLN5QAWJ4BU4"
+  },
+  {
+    id: "credential-mathematics-ml",
+    title: "Mathematics for Machine Learning",
+    issuer: "Imperial College London",
+    year: "May 2021",
+    description: "Completed 2 Coursera courses, on linear algebra and multivariate calculus.",
+    courses: [
+      {
+        title: "Mathematics for Machine Learning: Linear Algebra",
+        year: "May 2021",
+        previewUrl: publicAsset("certificates/techs/mathematics-for-machine-learning-linear-algebra.jpg"),
+        verifyUrl: "https://coursera.org/verify/WP3L627RNYJX"
+      },
+      {
+        title: "Mathematics for Machine Learning: Multivariate Calculus",
+        year: "May 2021",
+        previewUrl: publicAsset("certificates/techs/mathematics-for-machine-learning-multivariate-calculus.jpg"),
+        verifyUrl: "https://coursera.org/verify/D7GX7J428FVH"
+      }
+    ]
   }
 ];
 
