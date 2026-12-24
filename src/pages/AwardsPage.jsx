@@ -6,6 +6,15 @@ import ImageViewer from '../components/ImageViewer';
 import PageHeader from '../components/PageHeader';
 import { useLanguage } from '../useLanguage';
 
+// Awards are listed newest first, so each year's awards sit next to each other.
+const awardsByYear = awardsData.reduce((groups, award) => {
+  const year = award.year.slice(-4);
+  const current = groups.at(-1);
+  if (current?.year === year) current.awards.push(award);
+  else groups.push({ year, awards: [award] });
+  return groups;
+}, []);
+
 export default function AwardsPage() {
   const { t, content, formatPeriod } = useLanguage();
   const [openAward, setOpenAward] = useState(null);
@@ -19,71 +28,61 @@ export default function AwardsPage() {
         description={t('awards.description')}
       />
 
-      <div className="grid" style={{ gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.75rem' }}>
-        {awardsData.map((award) => (
-          <motion.div 
-            key={award.id} 
-            id={award.id}
-            className="panel" 
-            style={{ padding: '1.5rem' }}
+      <div className="award-years">
+        {awardsByYear.map(({ year, awards }) => (
+          <motion.section
+            key={year}
+            className="panel award-year"
+            aria-labelledby={`awards-${year}`}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <div className="award-card-layout" style={{ display: 'grid', gridTemplateColumns: award.imageUrl ? 'minmax(0, 1fr) minmax(180px, 260px)' : '1fr', gap: '1.5rem', alignItems: 'center' }}>
-              <div>
-                <div className="flex items-center gap-2 mb-3" style={{ flexWrap: 'wrap' }}>
-                  <span className="tag">
-                    {formatPeriod(award.year)}
-                  </span>
-                  <span className="tag tag--plain">{content(award.id, 'organization', award.organization)}</span>
-                </div>
+            <h2 id={`awards-${year}`}>
+              <Trophy size={20} aria-hidden="true" />
+              {year}
+            </h2>
 
-                <h2 style={{ fontSize: '1.3rem', marginBottom: '0.75rem', display: 'flex', alignItems: 'flex-start', gap: '0.5rem' }}>
-                  <Trophy size={20} style={{ color: 'var(--accent-purple)', flexShrink: 0, marginTop: '0.15rem' }} />
-                  <span>{content(award.id, 'title', award.title)}</span>
-                </h2>
+            <ul>
+              {awards.map((award) => (
+                <li key={award.id} id={award.id} className="anchor-target">
+                  <div>
+                    <h3>{content(award.id, 'title', award.title)}</h3>
+                    <div className="award-year__tags">
+                      {award.year !== year && <span className="tag">{formatPeriod(award.year)}</span>}
+                      <span className="tag tag--plain">{content(award.id, 'organization', award.organization)}</span>
+                    </div>
+                    <p>{content(award.id, 'description', award.description)}</p>
+                    {award.sourceUrl && (
+                      <a className="text-link" href={award.sourceUrl} target="_blank" rel="noreferrer">
+                        {t('awards.source')} <ExternalLink size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
 
-                <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-                  {content(award.id, 'description', award.description)}
-                </p>
-
-                {award.sourceUrl && (
-                  <a
-                    className="btn-secondary"
-                    href={award.sourceUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    style={{ marginTop: '1.25rem' }}
-                  >
-                    <ExternalLink size={16} />
-                    {t('awards.source')}
-                  </a>
-                )}
-              </div>
-
-              {award.imageUrl && (
-                <button
-                  type="button"
-                  className="award-photo"
-                  onClick={() => setOpenAward(award)}
-                  aria-haspopup="dialog"
-                  aria-label={`${t('imageViewer.open')}: ${content(award.id, 'title', award.title)}`}
-                >
-                  <img
-                    src={award.imageUrl}
-                    alt={content(award.id, 'title', award.title)}
-                    width="1280"
-                    height="960"
-                    loading="lazy"
-                    decoding="async"
-                    style={{ display: 'block', width: '100%', height: '150px', objectFit: 'cover', borderRadius: '9px' }}
-                  />
-                  <span className="award-photo__hint" aria-hidden="true"><ZoomIn size={16} /></span>
-                </button>
-              )}
-            </div>
-          </motion.div>
+                  {award.imageUrl && (
+                    <button
+                      type="button"
+                      className="award-photo"
+                      onClick={() => setOpenAward(award)}
+                      aria-haspopup="dialog"
+                      aria-label={`${t('imageViewer.open')}: ${content(award.id, 'title', award.title)}`}
+                    >
+                      <img
+                        src={award.imageUrl}
+                        alt={content(award.id, 'title', award.title)}
+                        width="1280"
+                        height="960"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="award-photo__hint" aria-hidden="true"><ZoomIn size={14} /></span>
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </motion.section>
         ))}
       </div>
 
