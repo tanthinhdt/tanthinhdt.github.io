@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Trophy, ZoomIn } from 'lucide-react';
+import { ChevronDown, ExternalLink, Trophy, ZoomIn } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
 import { awardsData } from '../data/portfolioData';
 import ImageViewer from '../components/ImageViewer';
 import PageHeader from '../components/PageHeader';
@@ -17,7 +18,18 @@ const awardsByYear = awardsData.reduce((groups, award) => {
 
 export default function AwardsPage() {
   const { t, content, formatPeriod } = useLanguage();
+  const { hash } = useLocation();
   const [openAward, setOpenAward] = useState(null);
+
+  // An award in a collapsed year cannot be scrolled to until that year is open,
+  // which is after the browser and ScrollToTop have already tried.
+  useEffect(() => {
+    const target = hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+    const year = target?.closest('details');
+    if (!year || year.open) return;
+    year.open = true;
+    target.scrollIntoView({ block: 'start' });
+  }, [hash]);
 
   return (
     <div className="page-content container" style={{ paddingTop: '7.5rem', minHeight: '85vh' }}>
@@ -29,19 +41,25 @@ export default function AwardsPage() {
       />
 
       <div className="award-years">
-        {awardsByYear.map(({ year, awards }) => (
-          <motion.section
+        {awardsByYear.map(({ year, awards }, index) => (
+          <motion.details
             key={year}
             className="panel award-year"
-            aria-labelledby={`awards-${year}`}
+            open={index === 0}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <h2 id={`awards-${year}`}>
-              <Trophy size={20} aria-hidden="true" />
-              {year}
-            </h2>
+            <summary>
+              <h2>
+                <Trophy size={20} aria-hidden="true" />
+                {year}
+              </h2>
+              <span className="award-year__count">
+                {awards.length}{t(awards.length === 1 ? 'awards.countOne' : 'awards.countMany')}
+              </span>
+              <ChevronDown className="award-year__chevron" size={20} aria-hidden="true" />
+            </summary>
 
             <ul>
               {awards.map((award) => (
@@ -82,7 +100,7 @@ export default function AwardsPage() {
                 </li>
               ))}
             </ul>
-          </motion.section>
+          </motion.details>
         ))}
       </div>
 

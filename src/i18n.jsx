@@ -43,7 +43,7 @@ const translations = {
     awards: {
       tag: 'Honors & Competitions', title: 'Awards &', titleAccent: 'Honors',
       description: 'Recognition of academic excellence, competitive coding challenges, and hackathons.',
-      source: 'View FPT University Post'
+      source: 'View FPT University Post', countOne: ' award', countMany: ' awards'
     },
     credentials: {
       tag: 'Credentials', title: 'Professional', titleAccent: 'Credentials',
@@ -103,7 +103,7 @@ const translations = {
     awards: {
       tag: 'Danh dự & Cuộc thi', title: 'Giải thưởng &', titleAccent: 'Danh dự',
       description: 'Ghi nhận thành tích học tập, các cuộc thi lập trình và hackathon.',
-      source: 'Xem bài đăng của Đại học FPT'
+      source: 'Xem bài đăng của Đại học FPT', countOne: ' giải thưởng', countMany: ' giải thưởng'
     },
     credentials: {
       tag: 'Chứng chỉ', title: 'Chứng chỉ', titleAccent: 'chuyên môn',
@@ -163,7 +163,7 @@ const translations = {
     awards: {
       tag: '수상 및 대회', title: '수상 및', titleAccent: '영예',
       description: '학업 성취, 프로그래밍 대회 및 해커톤 수상 기록입니다.',
-      source: 'FPT 대학교 게시물 보기'
+      source: 'FPT 대학교 게시물 보기', countOne: '건', countMany: '건'
     },
     credentials: {
       tag: '자격증', title: '전문', titleAccent: '자격증',
