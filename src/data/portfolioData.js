@@ -199,7 +199,8 @@ export const credentialsData = [
     issuer: "ISICO",
     year: "2023",
     description: "Conference certificate related to the paper “Medicinal plant recognition based on Vision Transformer and BEiT.”",
-    fileUrl: publicAsset("certificates/2023-isico-conference-certificate.pdf")
+    fileUrl: publicAsset("certificates/2023-isico-conference-certificate.pdf"),
+    previewUrl: publicAsset("certificates/2023-isico-conference-certificate.jpg")
   },
   {
     id: "credential-ielts-2024",
@@ -221,6 +222,7 @@ export const credentialsData = [
     year: "2023",
     description: "Certificate issued by FPT University for completing the AI Engineer apprenticeship at Gradients Technologies Joint Stock Company.",
     fileUrl: publicAsset("certificates/fpt-university-ai-engineer-apprenticeship-2023.pdf"),
+    previewUrl: publicAsset("certificates/fpt-university-ai-engineer-apprenticeship-2023.jpg"),
     experienceId: "exp-gradients-ai-engineer"
   }
 ];
@@ -259,12 +261,22 @@ export const awardsData = [
     sourceUrl: "https://www.facebook.com/srofptuhcmc/posts/542707318585556/"
   },
   {
+    id: "award-fptu-full-scholarship-2020",
+    title: "Full Scholarship",
+    organization: "FPT University",
+    year: "2020",
+    description: "Awarded a full scholarship worth 289,800,000 VND by FPT University, as a student at Tien Giang High School for the Gifted.",
+    imageUrl: publicAsset("awards/fpt-university-full-scholarship-2020.jpg"),
+    fullImageUrl: publicAsset("awards/fpt-university-full-scholarship-2020-large.jpg")
+  },
+  {
     id: "award-30-4-olympic-physics-silver-2019",
     title: "Silver Medal in Physics, 30/4 Olympic Competition 2019",
     organization: "Ho Chi Minh City Department of Education and Training",
     year: "Apr 2019",
     description: "Won a silver medal in Grade 11 Physics at the 25th Traditional 30/4 Olympic Competition (Kỳ thi Olympic truyền thống 30/4) in Ho Chi Minh City, as a student at Tien Giang High School for the Gifted.",
-    imageUrl: publicAsset("awards/30-4-olympic-physics-silver-medal-2019.jpg")
+    imageUrl: publicAsset("awards/30-4-olympic-physics-silver-medal-2019.jpg"),
+    fullImageUrl: publicAsset("awards/30-4-olympic-physics-silver-medal-2019-large.jpg")
   },
   {
     id: "award-southern-summer-camp-physics-bronze-2018",
@@ -272,7 +284,8 @@ export const awardsData = [
     organization: "Kien Giang Department of Education and Training",
     year: "Jul 2018",
     description: "Won a bronze medal in Physics at the 5th Southern Summer Camp (Trại hè Phương Nam) in Kien Giang, as a student at Tien Giang High School for the Gifted.",
-    imageUrl: publicAsset("awards/southern-summer-camp-physics-bronze-medal-2018.jpg")
+    imageUrl: publicAsset("awards/southern-summer-camp-physics-bronze-medal-2018.jpg"),
+    fullImageUrl: publicAsset("awards/southern-summer-camp-physics-bronze-medal-2018-large.jpg")
   },
   {
     id: "award-30-4-olympic-physics-bronze-2018",
@@ -280,6 +293,7 @@ export const awardsData = [
     organization: "Le Hong Phong High School for the Gifted, Ho Chi Minh City",
     year: "Apr 2018",
     description: "Won a bronze medal in Physics at the 24th 30/4 Olympic Competition (Kỳ thi Olympic 30/4).",
-    imageUrl: publicAsset("awards/30-4-olympic-physics-bronze-medal-2018.jpg")
+    imageUrl: publicAsset("awards/30-4-olympic-physics-bronze-medal-2018.jpg"),
+    fullImageUrl: publicAsset("awards/30-4-olympic-physics-bronze-medal-2018-large.jpg")
   }
 ];

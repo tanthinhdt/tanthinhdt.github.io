@@ -7,6 +7,7 @@ const translations = {
     nav: { home: 'Home', experience: 'Experience', publications: 'Publications', awards: 'Awards', credentials: 'Credentials' },
     language: { label: 'Language', switchTo: 'Switch language' },
     controls: { primaryNavigation: 'Primary navigation', themeSystem: 'System theme', themeLight: 'Light theme', themeDark: 'Dark theme', cycleTheme: 'Change theme', toggleMenu: 'Toggle navigation menu', skipToContent: 'Skip to main content' },
+    imageViewer: { open: 'Enlarge photo', zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Reset zoom', close: 'Close' },
     home: {
       greeting: "Hi, I'm", englishName: 'English Name:', koreanName: 'Korean Name:', from: 'From:',
       profileTitle: 'Biomedical AI Researcher',
@@ -66,6 +67,7 @@ const translations = {
     nav: { home: 'Trang chủ', experience: 'Kinh nghiệm', publications: 'Công bố', awards: 'Giải thưởng', credentials: 'Chứng chỉ' },
     language: { label: 'Ngôn ngữ', switchTo: 'Chuyển ngôn ngữ' },
     controls: { primaryNavigation: 'Điều hướng chính', themeSystem: 'Giao diện hệ thống', themeLight: 'Giao diện sáng', themeDark: 'Giao diện tối', cycleTheme: 'Đổi giao diện', toggleMenu: 'Bật hoặc tắt menu điều hướng', skipToContent: 'Chuyển đến nội dung chính' },
+    imageViewer: { open: 'Phóng to ảnh', zoomIn: 'Phóng to', zoomOut: 'Thu nhỏ', reset: 'Đặt lại thu phóng', close: 'Đóng' },
     home: {
       greeting: 'Xin chào, tôi là', englishName: 'Tên tiếng Anh:', koreanName: 'Tên tiếng Hàn:', from: 'Đến từ:',
       profileTitle: 'Nhà nghiên cứu AI y sinh',
@@ -125,6 +127,7 @@ const translations = {
     nav: { home: '홈', experience: '경력', publications: '논문', awards: '수상', credentials: '자격증' },
     language: { label: '언어', switchTo: '언어 변경' },
     controls: { primaryNavigation: '주요 탐색', themeSystem: '시스템 테마', themeLight: '라이트 테마', themeDark: '다크 테마', cycleTheme: '테마 변경', toggleMenu: '탐색 메뉴 열기 또는 닫기', skipToContent: '본문으로 건너뛰기' },
+    imageViewer: { open: '사진 확대', zoomIn: '확대', zoomOut: '축소', reset: '확대/축소 초기화', close: '닫기' },
     home: {
       greeting: '안녕하세요, 저는', englishName: '영어 이름:', koreanName: '한국 이름:', from: '출신:',
       profileTitle: '바이오메디컬 AI 연구자',
@@ -208,6 +211,7 @@ const contentTranslations = {
     'update-mapr-2025': { title: 'Công bố nghiên cứu nhận dạng tiếng nói nghe–nhìn tiếng Việt', description: 'Trình bày nghiên cứu phản biện tại MAPR về kết hợp tín hiệu âm thanh và chuyển động môi cho nhận dạng tiếng nói tiếng Việt.' },
     'update-valedictorian-2024': { title: 'Được vinh danh là thủ khoa Đại học FPT', description: 'Được công nhận là Thủ khoa Khóa 3 ngành Kỹ thuật và Công nghệ nhờ thành tích học tập và năng lực lãnh đạo.' },
     'award-fptu-valedictorian-engineering-technology-2024': { organization: 'Đại học FPT', title: 'Thủ khoa Khóa 3 ngành Kỹ thuật và Công nghệ', description: 'Được vinh danh là Thủ khoa Khóa 3 ngành Kỹ thuật và Công nghệ nhờ thành tích học tập và năng lực lãnh đạo xuất sắc.' },
+    'award-fptu-full-scholarship-2020': { organization: 'Đại học FPT', title: 'Học bổng toàn phần', description: 'Được Đại học FPT trao học bổng toàn phần trị giá 289.800.000 VNĐ khi là học sinh Trường THPT Chuyên Tiền Giang.' },
     'award-30-4-olympic-physics-silver-2019': { organization: 'Sở Giáo dục và Đào tạo Thành phố Hồ Chí Minh', title: 'Huy chương Bạc môn Vật lý, Kỳ thi Olympic truyền thống 30/4 năm 2019', description: 'Đạt Huy chương Bạc môn Vật lý khối 11 tại Kỳ thi Olympic truyền thống 30/4 lần thứ XXV tổ chức ở Thành phố Hồ Chí Minh, khi là học sinh Trường THPT Chuyên Tiền Giang.' },
     'award-southern-summer-camp-physics-bronze-2018': { organization: 'Sở Giáo dục và Đào tạo tỉnh Kiên Giang', title: 'Huy chương Đồng môn Vật lý, Trại hè Phương Nam lần thứ V', description: 'Đạt Huy chương Đồng môn Vật lý tại Trại hè Phương Nam lần thứ V tổ chức ở Kiên Giang, khi là học sinh Trường THPT Chuyên Tiền Giang.' },
     'award-30-4-olympic-physics-bronze-2018': { organization: 'Trường THPT Chuyên Lê Hồng Phong, Thành phố Hồ Chí Minh', title: 'Huy chương Đồng môn Vật lý, Kỳ thi Olympic 30/4 năm 2018', description: 'Đạt Huy chương Đồng môn Vật lý tại Kỳ thi Olympic 30/4 lần thứ XXIV.' },
@@ -240,6 +244,7 @@ const contentTranslations = {
     'update-mapr-2025': { title: '베트남어 오디오·비주얼 음성 인식 연구 발표', description: '베트남어 음성 인식을 위해 음향 신호와 입술 움직임을 결합한 동료 심사 연구를 MAPR에서 발표했습니다.' },
     'update-valedictorian-2024': { title: 'FPT 대학교 수석 졸업생 선정', description: '학업 성취와 리더십을 인정받아 공학 및 기술 3기 수석 졸업생으로 선정되었습니다.' },
     'award-fptu-valedictorian-engineering-technology-2024': { organization: 'FPT 대학교', title: '공학 및 기술 3기 수석 졸업생', description: '탁월한 학업 성취와 리더십을 인정받아 공학 및 기술 3기 수석 졸업생으로 선정되었습니다.' },
+    'award-fptu-full-scholarship-2020': { organization: 'FPT 대학교', title: '전액 장학금', description: '띠엔장 영재고등학교 재학 중 FPT 대학교로부터 289,800,000 VND 상당의 전액 장학금을 받았습니다.' },
     'award-30-4-olympic-physics-silver-2019': { organization: '호찌민시 교육훈련국', title: '2019년 30/4 올림픽 경시대회 물리 부문 은메달', description: '호찌민시에서 열린 제25회 30/4 전통 올림픽 경시대회(Kỳ thi Olympic truyền thống 30/4)에 띠엔장 영재고등학교 재학 중 참가하여 11학년 물리 부문 은메달을 수상했습니다.' },
     'award-southern-summer-camp-physics-bronze-2018': { organization: '끼엔장성 교육훈련국', title: '제5회 남부 여름 캠프 물리 부문 동메달', description: '끼엔장성에서 열린 제5회 남부 여름 캠프(Trại hè Phương Nam)에 띠엔장 영재고등학교 재학 중 참가하여 물리 부문 동메달을 수상했습니다.' },
     'award-30-4-olympic-physics-bronze-2018': { organization: '호찌민시 레홍퐁 영재고등학교', title: '2018년 30/4 올림픽 경시대회 물리 부문 동메달', description: '제24회 30/4 올림픽 경시대회(Kỳ thi Olympic 30/4)에서 물리 부문 동메달을 수상했습니다.' },

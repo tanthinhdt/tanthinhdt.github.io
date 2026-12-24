@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Trophy } from 'lucide-react';
+import { ExternalLink, Trophy, ZoomIn } from 'lucide-react';
 import { awardsData } from '../data/portfolioData';
+import ImageViewer from '../components/ImageViewer';
 import PageHeader from '../components/PageHeader';
 import { useLanguage } from '../useLanguage';
 
 export default function AwardsPage() {
   const { t, content, formatPeriod } = useLanguage();
+  const [openAward, setOpenAward] = useState(null);
+
   return (
     <div className="page-content container" style={{ paddingTop: '7.5rem', minHeight: '85vh' }}>
       <PageHeader
@@ -60,7 +63,13 @@ export default function AwardsPage() {
               </div>
 
               {award.imageUrl && (
-                <div style={{ padding: '0.5rem', borderRadius: '14px', background: 'var(--surface)', border: '1px solid var(--border)' }}>
+                <button
+                  type="button"
+                  className="award-photo"
+                  onClick={() => setOpenAward(award)}
+                  aria-haspopup="dialog"
+                  aria-label={`${t('imageViewer.open')}: ${content(award.id, 'title', award.title)}`}
+                >
                   <img
                     src={award.imageUrl}
                     alt={content(award.id, 'title', award.title)}
@@ -70,12 +79,21 @@ export default function AwardsPage() {
                     decoding="async"
                     style={{ display: 'block', width: '100%', height: '150px', objectFit: 'cover', borderRadius: '9px' }}
                   />
-                </div>
+                  <span className="award-photo__hint" aria-hidden="true"><ZoomIn size={16} /></span>
+                </button>
               )}
             </div>
           </motion.div>
         ))}
       </div>
+
+      {openAward && (
+        <ImageViewer
+          src={openAward.fullImageUrl ?? openAward.imageUrl}
+          alt={content(openAward.id, 'title', openAward.title)}
+          onClose={() => setOpenAward(null)}
+        />
+      )}
     </div>
   );
 }

@@ -1,13 +1,24 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, ExternalLink, FileText } from 'lucide-react';
+import { Award, FileText, ZoomIn } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { credentialsData } from '../data/portfolioData';
+import ImageViewer from '../components/ImageViewer';
 import PageHeader from '../components/PageHeader';
 import { useLanguage } from '../useLanguage';
 
 export default function CredentialsPage() {
   const { t, content, formatPeriod } = useLanguage();
+  const [openCredential, setOpenCredential] = useState(null);
+
+  // A plain click opens the certificate on the page; the link to the PDF still
+  // serves modified clicks and visitors without JavaScript.
+  const viewCertificate = (event, credential) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setOpenCredential(credential);
+  };
+
   return (
     <div className="page-content container" style={{ paddingTop: '7.5rem', minHeight: '85vh' }}>
       <PageHeader
@@ -54,8 +65,8 @@ export default function CredentialsPage() {
               <div className="flex gap-2" style={{ flexWrap: 'wrap' }}>
                 {credential.fileUrl && (
                   <>
-                    <a className="btn-primary" href={credential.fileUrl} target="_blank" rel="noreferrer">
-                      <ExternalLink size={16} />
+                    <a className="btn-primary" href={credential.fileUrl} onClick={(event) => viewCertificate(event, credential)}>
+                      <ZoomIn size={16} />
                       {t('credentials.certificate')}
                     </a>
                     <a className="btn-secondary" href={credential.fileUrl} download>
@@ -74,6 +85,14 @@ export default function CredentialsPage() {
           </motion.div>
         ))}
       </div>
+
+      {openCredential && (
+        <ImageViewer
+          src={openCredential.previewUrl}
+          alt={content(openCredential.id, 'title', openCredential.title)}
+          onClose={() => setOpenCredential(null)}
+        />
+      )}
     </div>
   );
 }
