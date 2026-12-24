@@ -20,7 +20,7 @@ for (const doi of dois) {
   const response = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, {
     headers: {
       Accept: 'application/json',
-      'User-Agent': 'my-page citation updater (https://github.com/tanthinhdt/my-page; mailto:tanthinh.dt@gmail.com)'
+      'User-Agent': 'my-page citation updater (https://github.com/tanthinhdt/my-page; mailto:tanthinhdt@skku.edu)'
     }
   });
 
