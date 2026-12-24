@@ -261,6 +261,24 @@ export const awardsData = [
     sourceUrl: "https://www.facebook.com/srofptuhcmc/posts/542707318585556/"
   },
   {
+    id: "award-fptu-honorable-student-summer-2024",
+    title: "Honorable Student of Semester, Summer 2024",
+    organization: "FPT University",
+    year: "Nov 2024",
+    description: "Received a Certificate of Merit from FPT University as an Honorable Student of the Summer 2024 semester.",
+    imageUrl: publicAsset("awards/fpt-university-honorable-student-summer-2024.jpg"),
+    fullImageUrl: publicAsset("awards/fpt-university-honorable-student-summer-2024-large.jpg")
+  },
+  {
+    id: "award-fptu-honorable-student-spring-2024",
+    title: "Honorable Student of Semester, Spring 2024",
+    organization: "FPT University",
+    year: "Jun 2024",
+    description: "Received a Certificate of Merit from FPT University as an Honorable Student of the Spring 2024 semester.",
+    imageUrl: publicAsset("awards/fpt-university-honorable-student-spring-2024.jpg"),
+    fullImageUrl: publicAsset("awards/fpt-university-honorable-student-spring-2024-large.jpg")
+  },
+  {
     id: "award-fptu-excellent-student-fall-2023",
     title: "Excellent Student of Semester, Fall 2023",
     organization: "FPT University",
@@ -286,6 +304,24 @@ export const awardsData = [
     description: "Received a Certificate of Merit from FPT University as an Excellent Student of the Summer 2022 semester.",
     imageUrl: publicAsset("awards/fpt-university-excellent-student-summer-2022.jpg"),
     fullImageUrl: publicAsset("awards/fpt-university-excellent-student-summer-2022-large.jpg")
+  },
+  {
+    id: "award-fptu-honorable-student-spring-2022",
+    title: "Honorable Student of Semester, Spring 2022",
+    organization: "FPT University",
+    year: "Jul 2022",
+    description: "Received a Certificate of Merit from FPT University as an Honorable Student of the Spring 2022 semester.",
+    imageUrl: publicAsset("awards/fpt-university-honorable-student-spring-2022.jpg"),
+    fullImageUrl: publicAsset("awards/fpt-university-honorable-student-spring-2022-large.jpg")
+  },
+  {
+    id: "award-fptu-honorable-student-summer-2021",
+    title: "Honorable Student of Semester, Summer 2021",
+    organization: "FPT University",
+    year: "Nov 2021",
+    description: "Received a Certificate of Merit from FPT University as an Honorable Student of the Summer 2021 semester.",
+    imageUrl: publicAsset("awards/fpt-university-honorable-student-summer-2021.jpg"),
+    fullImageUrl: publicAsset("awards/fpt-university-honorable-student-summer-2021-large.jpg")
   },
   {
     id: "award-fptu-full-scholarship-2020",
