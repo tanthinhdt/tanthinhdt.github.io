@@ -1,39 +1,45 @@
-# Duong Tan Thinh — Portfolio
+# My personal website
 
-Multilingual research portfolio for Duong Tan Thinh, built with React and Vite and deployed to GitHub Pages.
+This repository contains the source for [tanthinhdt.github.io](https://tanthinhdt.github.io), where I keep my research profile, publications, experience, awards, and credentials.
 
-## Local development
+The site is built with React and Vite. It supports English, Vietnamese, and Korean, along with light and dark themes.
+
+## Running it locally
+
+You will need Node.js 20 or later.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Production checks:
+Before pushing a change, I usually run:
 
 ```bash
-npm run build
 npm run lint
+npm run build
 ```
 
-## Content
+## Updating the site
 
-- Profile, updates, publications, experience, credentials, education, awards, and lab affiliation: `src/data/portfolioData.js`
-- Interface translations: `src/i18n.jsx`
-- Structured identity data: `src/data/structuredData.js`
-- Page components: `src/pages/`
-- Public certificates and images: `public/`
+Most of the site's content is in [`src/data/portfolioData.js`](src/data/portfolioData.js). This includes my profile, publications, experience, education, awards, and credentials.
 
-When adding a publication, include a stable `id`, DOI, external paper URL, abstract, keywords, and BibTeX. Add translated content under the same ID in `src/i18n.jsx`.
+Translations live in [`src/i18n.jsx`](src/i18n.jsx), and the individual pages are under [`src/pages`](src/pages). Images, certificates, and other downloadable files belong in [`public`](public).
 
-## Automated updates
+When adding a publication, use the same ID in the publication data and its translations. Include the DOI, paper link, abstract, keywords, and BibTeX when they are available.
 
-- `npm run update-citations` refreshes Crossref citation counts.
-- `npm run update-journal-ranks` refreshes journal quartiles.
-- `npm run update-visitors` refreshes Umami country metrics when the required Umami environment variables are available.
+## Automated data
 
-The corresponding scheduled workflows live in `.github/workflows/`.
+A few small scripts keep frequently changing data up to date:
+
+```bash
+npm run update-citations
+npm run update-journal-ranks
+npm run update-visitors
+```
+
+The visitor script needs the Umami environment variables used by the corresponding GitHub Actions workflow. Citation counts and journal rankings can be refreshed independently.
 
 ## Deployment
 
-Pushes to `main` are built and deployed through `.github/workflows/deploy.yml`. The production build prerenders each public route before React hydrates it in the browser. Clean client-side routes are supported on GitHub Pages through `public/404.html`.
+Changes pushed to `main` are built and published to GitHub Pages by [the deployment workflow](.github/workflows/deploy.yml). The build also prerenders the public routes so that each page has useful metadata before the React app loads.
