@@ -16,7 +16,7 @@ export default function AwardsPage() {
         description={t('awards.description')}
       />
 
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.75rem' }}>
+      <div className="grid" style={{ gridTemplateColumns: 'minmax(0, 1fr)', gap: '1.75rem' }}>
         {awardsData.map((award) => (
           <motion.div 
             key={award.id} 

@@ -259,6 +259,14 @@ export const awardsData = [
     sourceUrl: "https://www.facebook.com/srofptuhcmc/posts/542707318585556/"
   },
   {
+    id: "award-30-4-olympic-physics-silver-2019",
+    title: "Silver Medal in Physics, 30/4 Olympic Competition 2019",
+    organization: "Ho Chi Minh City Department of Education and Training",
+    year: "Apr 2019",
+    description: "Won a silver medal in Grade 11 Physics at the 25th Traditional 30/4 Olympic Competition (Kỳ thi Olympic truyền thống 30/4) in Ho Chi Minh City, as a student at Tien Giang High School for the Gifted.",
+    imageUrl: publicAsset("awards/30-4-olympic-physics-silver-medal-2019.jpg")
+  },
+  {
     id: "award-southern-summer-camp-physics-bronze-2018",
     title: "Bronze Medal in Physics, 5th Southern Summer Camp",
     organization: "Kien Giang Department of Education and Training",
