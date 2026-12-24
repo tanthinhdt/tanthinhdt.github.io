@@ -257,5 +257,13 @@ export const awardsData = [
     description: "Honored as Valedictorian of the Engineering and Technology Batch 3, recognizing exceptional academic excellence and leadership.",
     imageUrl: publicAsset("awards/valedictorian-engineering-technology-batch-3-2024.jpg"),
     sourceUrl: "https://www.facebook.com/srofptuhcmc/posts/542707318585556/"
+  },
+  {
+    id: "award-southern-summer-camp-physics-bronze-2018",
+    title: "Bronze Medal in Physics, 5th Southern Summer Camp",
+    organization: "Kien Giang Department of Education and Training",
+    year: "Jul 2018",
+    description: "Won a bronze medal in Physics at the 5th Southern Summer Camp (Trại hè Phương Nam) in Kien Giang, as a student at Tien Giang High School for the Gifted.",
+    imageUrl: publicAsset("awards/southern-summer-camp-physics-bronze-medal-2018.jpg")
   }
 ];

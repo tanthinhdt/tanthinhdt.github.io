@@ -208,6 +208,7 @@ const contentTranslations = {
     'update-mapr-2025': { title: 'Công bố nghiên cứu nhận dạng tiếng nói nghe–nhìn tiếng Việt', description: 'Trình bày nghiên cứu phản biện tại MAPR về kết hợp tín hiệu âm thanh và chuyển động môi cho nhận dạng tiếng nói tiếng Việt.' },
     'update-valedictorian-2024': { title: 'Được vinh danh là thủ khoa Đại học FPT', description: 'Được công nhận là Thủ khoa Khóa 3 ngành Kỹ thuật và Công nghệ nhờ thành tích học tập và năng lực lãnh đạo.' },
     'award-fptu-valedictorian-engineering-technology-2024': { organization: 'Đại học FPT', title: 'Thủ khoa Khóa 3 ngành Kỹ thuật và Công nghệ', description: 'Được vinh danh là Thủ khoa Khóa 3 ngành Kỹ thuật và Công nghệ nhờ thành tích học tập và năng lực lãnh đạo xuất sắc.' },
+    'award-southern-summer-camp-physics-bronze-2018': { organization: 'Sở Giáo dục và Đào tạo tỉnh Kiên Giang', title: 'Huy chương Đồng môn Vật lý, Trại hè Phương Nam lần thứ V', description: 'Đạt Huy chương Đồng môn Vật lý tại Trại hè Phương Nam lần thứ V tổ chức ở Kiên Giang, khi là học sinh Trường THPT Chuyên Tiền Giang.' },
     'mapr-2025': { title: 'Vietnamese Automatic Speech Recognition Utilizing Audio and Visual Data', abstract: 'Nghiên cứu kỹ thuật nhận dạng tiếng nói nghe–nhìn được tối ưu cho tiếng Việt, giải quyết thách thức ít tài nguyên bằng cách kết hợp chuyển động môi với tín hiệu âm thanh.', keywords: ['Nhận dạng tiếng nói', 'Hợp nhất nghe–nhìn', 'Học sâu', 'Tiếng Việt', 'MAPR'] },
     'procs-2024': { title: 'Medicinal plant recognition based on Vision Transformer and BEiT', abstract: 'Ứng dụng Vision Transformer tự giám sát và BEiT để phân loại cây dược liệu với độ chính xác cao hơn so với các kiến trúc CNN truyền thống.', keywords: ['Vision Transformer (ViT)', 'BEiT', 'Nhận dạng thực vật', 'Thị giác máy tính', 'Cây dược liệu'] }
   },
@@ -237,6 +238,7 @@ const contentTranslations = {
     'update-mapr-2025': { title: '베트남어 오디오·비주얼 음성 인식 연구 발표', description: '베트남어 음성 인식을 위해 음향 신호와 입술 움직임을 결합한 동료 심사 연구를 MAPR에서 발표했습니다.' },
     'update-valedictorian-2024': { title: 'FPT 대학교 수석 졸업생 선정', description: '학업 성취와 리더십을 인정받아 공학 및 기술 3기 수석 졸업생으로 선정되었습니다.' },
     'award-fptu-valedictorian-engineering-technology-2024': { organization: 'FPT 대학교', title: '공학 및 기술 3기 수석 졸업생', description: '탁월한 학업 성취와 리더십을 인정받아 공학 및 기술 3기 수석 졸업생으로 선정되었습니다.' },
+    'award-southern-summer-camp-physics-bronze-2018': { organization: '끼엔장성 교육훈련국', title: '제5회 남부 여름 캠프 물리 부문 동메달', description: '끼엔장성에서 열린 제5회 남부 여름 캠프(Trại hè Phương Nam)에 띠엔장 영재고등학교 재학 중 참가하여 물리 부문 동메달을 수상했습니다.' },
     'mapr-2025': { title: 'Vietnamese Automatic Speech Recognition Utilizing Audio and Visual Data', abstract: '베트남어에 최적화된 오디오·비주얼 음성 인식 기법을 연구하며, 입술 움직임과 음향 신호를 결합해 저자원 문제를 다룹니다.', keywords: ['음성 인식', '오디오·비주얼 융합', '딥러닝', '베트남어', 'MAPR'] },
     'procs-2024': { title: 'Medicinal plant recognition based on Vision Transformer and BEiT', abstract: '자기지도 Vision Transformer와 BEiT를 적용하여 전통적인 CNN 구조보다 높은 정확도로 약용 식물을 분류합니다.', keywords: ['Vision Transformer (ViT)', 'BEiT', '식물 인식', '컴퓨터 비전', '약용 식물'] }
   }
