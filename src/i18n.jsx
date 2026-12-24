@@ -38,7 +38,7 @@ const translations = {
       search: 'Search by title, author, topic...', empty: 'No publications match your search criteria.',
       citation: 'citation', citations: 'citations', journal: 'journal', quartile: 'Journal', conference: 'conference', checked: 'checked',
       read: 'Read Paper', certificate: 'View Conference Certificate', poster: 'View Poster', sourceCode: 'Source Code', dataset: 'Dataset', copy: 'Copy BibTeX',
-      copied: 'BibTeX Copied!', copyFailed: 'Unable to copy BibTeX.', hide: 'Hide BibTeX', show: 'Show BibTeX'
+      copied: 'BibTeX Copied!', copyFailed: 'Unable to copy BibTeX.', hide: 'Hide BibTeX', show: 'Show BibTeX', countOne: ' publication', countMany: ' publications'
     },
     awards: {
       tag: 'Honors & Competitions', title: 'Awards &', titleAccent: 'Honors',
@@ -48,7 +48,7 @@ const translations = {
     credentials: {
       tag: 'Credentials', title: 'Professional', titleAccent: 'Credentials',
       description: 'Certificates and credentials that document my professional training and experience.',
-      certificate: 'View Certificate', download: 'Download PDF', experience: 'View Related Experience', courses: 'Courses', verify: 'Verify on Coursera', verifyCourse: 'Verify'
+      certificate: 'View Certificate', download: 'Download PDF', experience: 'View Related Experience', courses: 'Courses', verify: 'Verify on Coursera', verifyCourse: 'Verify', countOne: ' credential', countMany: ' credentials'
     },
     footer: { rights: 'All rights reserved.' },
     labels: { Freelance: 'Freelance', Contract: 'Contract', Apprenticeship: 'Apprenticeship', Remote: 'Remote' },
@@ -98,7 +98,7 @@ const translations = {
       search: 'Tìm theo tiêu đề, tác giả, chủ đề...', empty: 'Không có công bố phù hợp với tìm kiếm.',
       citation: 'trích dẫn', citations: 'trích dẫn', journal: 'tạp chí', quartile: 'Tạp chí', conference: 'hội nghị', checked: 'kiểm tra',
       read: 'Đọc bài viết', certificate: 'Xem chứng nhận hội nghị', poster: 'Xem poster', sourceCode: 'Mã nguồn', dataset: 'Bộ dữ liệu', copy: 'Sao chép BibTeX',
-      copied: 'Đã sao chép BibTeX!', copyFailed: 'Không thể sao chép BibTeX.', hide: 'Ẩn BibTeX', show: 'Hiện BibTeX'
+      copied: 'Đã sao chép BibTeX!', copyFailed: 'Không thể sao chép BibTeX.', hide: 'Ẩn BibTeX', show: 'Hiện BibTeX', countOne: ' công bố', countMany: ' công bố'
     },
     awards: {
       tag: 'Danh dự & Cuộc thi', title: 'Giải thưởng &', titleAccent: 'Danh dự',
@@ -108,7 +108,7 @@ const translations = {
     credentials: {
       tag: 'Chứng chỉ', title: 'Chứng chỉ', titleAccent: 'chuyên môn',
       description: 'Các chứng chỉ ghi nhận quá trình đào tạo và kinh nghiệm chuyên môn của tôi.',
-      certificate: 'Xem chứng chỉ', download: 'Tải PDF', experience: 'Xem kinh nghiệm liên quan', courses: 'Khóa học', verify: 'Xác minh trên Coursera', verifyCourse: 'Xác minh'
+      certificate: 'Xem chứng chỉ', download: 'Tải PDF', experience: 'Xem kinh nghiệm liên quan', courses: 'Khóa học', verify: 'Xác minh trên Coursera', verifyCourse: 'Xác minh', countOne: ' chứng chỉ', countMany: ' chứng chỉ'
     },
     footer: { rights: 'Bảo lưu mọi quyền.' },
     labels: { Freelance: 'Tự do', Contract: 'Hợp đồng', Apprenticeship: 'Học việc', Remote: 'Từ xa' },
@@ -158,7 +158,7 @@ const translations = {
       search: '제목, 저자, 주제로 검색...', empty: '검색 조건에 맞는 논문이 없습니다.',
       citation: '회 인용', citations: '회 인용', journal: '저널', quartile: '저널', conference: '학술대회', checked: '확인',
       read: '논문 읽기', certificate: '학술대회 인증서 보기', poster: '포스터 보기', sourceCode: '소스 코드', dataset: '데이터셋', copy: 'BibTeX 복사',
-      copied: 'BibTeX가 복사되었습니다!', copyFailed: 'BibTeX를 복사할 수 없습니다.', hide: 'BibTeX 숨기기', show: 'BibTeX 보기'
+      copied: 'BibTeX가 복사되었습니다!', copyFailed: 'BibTeX를 복사할 수 없습니다.', hide: 'BibTeX 숨기기', show: 'BibTeX 보기', countOne: '편', countMany: '편'
     },
     awards: {
       tag: '수상 및 대회', title: '수상 및', titleAccent: '영예',
@@ -168,7 +168,7 @@ const translations = {
     credentials: {
       tag: '자격증', title: '전문', titleAccent: '자격증',
       description: '전문 교육 및 경험을 증명하는 자격증과 인증서입니다.',
-      certificate: '인증서 보기', download: 'PDF 다운로드', experience: '관련 경력 보기', courses: '강좌', verify: 'Coursera에서 확인', verifyCourse: '확인'
+      certificate: '인증서 보기', download: 'PDF 다운로드', experience: '관련 경력 보기', courses: '강좌', verify: 'Coursera에서 확인', verifyCourse: '확인', countOne: '건', countMany: '건'
     },
     footer: { rights: '모든 권리 보유.' },
     labels: { Freelance: '프리랜서', Contract: '계약직', Apprenticeship: '견습', Remote: '원격' },

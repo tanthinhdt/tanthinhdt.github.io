@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ExternalLink, Search, Copy, Check, FileCode, FileText, Tag, Quote } from 'lucide-react';
+import { BookOpen, ExternalLink, Search, Copy, Check, FileCode, FileText, Tag, Quote } from 'lucide-react';
 import { GithubIcon } from '../components/Icons';
 import { publicationsData } from '../data/portfolioData';
 import PageHeader from '../components/PageHeader';
+import YearCard from '../components/YearCard';
 import { useLanguage } from '../useLanguage';
+import { groupByYear, useOpenLinkedYear } from '../yearGroups';
 
 export default function PublicationsPage() {
   const { t, content } = useLanguage();
@@ -13,6 +15,8 @@ export default function PublicationsPage() {
   const [copiedId, setCopiedId] = useState(null);
   const [copyError, setCopyError] = useState(false);
   const [expandedBibtex, setExpandedBibtex] = useState({});
+  const isFiltering = activeFilter !== 'all' || searchQuery !== '';
+  useOpenLinkedYear();
 
   const handleCopyBibtex = async (id, bibtex) => {
     try {
@@ -102,212 +106,216 @@ export default function PublicationsPage() {
       </div>
 
       {/* Publications List */}
-      <div className="flex" style={{ flexDirection: 'column', gap: '1.75rem' }}>
+      <div className="year-cards">
         {filteredPubs.length === 0 ? (
           <div className="panel" style={{ textAlign: 'center', padding: '3rem' }}>
             <p style={{ color: 'var(--text-secondary)' }}>{t('publications.empty')}</p>
           </div>
         ) : (
-          filteredPubs.map((pub) => (
-            <motion.div 
-              key={pub.id} 
-              id={pub.id}
-              className="panel anchor-target"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              style={{ padding: '2rem' }}
+          groupByYear(filteredPubs).map(({ year, items }) => (
+            <YearCard
+              // Remount when filtering starts or stops, so matches are never left in a closed card.
+              key={`${year}-${isFiltering}`}
+              year={year}
+              icon={BookOpen}
+              count={`${items.length}${t(items.length === 1 ? 'publications.countOne' : 'publications.countMany')}`}
+              defaultOpen
             >
-              <div className="flex items-center gap-2 mb-3" style={{ flexWrap: 'wrap' }}>
-                <span className="tag">{pub.year}</span>
-                <span className="tag">
-                  {pub.category === 'conference' ? t('publications.conference') : t('publications.journal')}
-                </span>
-                <span className="tag tag--plain">
-                  DOI: {pub.doi}
-                </span>
-                {pub.citationCount > 0 && (
-                  <span className="citation-badge">
-                    <Quote size={13} />
-                    {pub.citationCount} {pub.citationCount === 1 ? t('publications.citation') : t('publications.citations')}
-                  </span>
-                )}
-                {pub.journalQuartile && (
-                  <span className="quartile-badge">
-                    {t('publications.quartile')} {pub.journalQuartile}
-                  </span>
-                )}
-              </div>
-
-              <h2 style={{ fontSize: '1.35rem', lineHeight: 1.35, marginBottom: '0.75rem' }}>
-                <a href={pub.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary)' }}>
-                  {content(pub.id, 'title', pub.title)}
-                </a>
-              </h2>
-
-              {/* Bold Author List */}
-              <div className="text-sm mb-2" style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
-                {pub.authors.map((author, i) => (
-                  <React.Fragment key={i}>
-                    {author.highlight ? (
-                      <strong style={{ color: 'var(--text-primary)', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-primary)' }}>
-                        {author.name}
-                      </strong>
-                    ) : (
-                      <span>{author.name}</span>
+              <ul className="year-card__list">
+                {items.map((pub) => (
+                  <li key={pub.id} id={pub.id} className="anchor-target">
+                  <div className="flex items-center gap-2 mb-3" style={{ flexWrap: 'wrap' }}>
+                    <span className="tag">
+                      {pub.category === 'conference' ? t('publications.conference') : t('publications.journal')}
+                    </span>
+                    <span className="tag tag--plain">
+                      DOI: {pub.doi}
+                    </span>
+                    {pub.citationCount > 0 && (
+                      <span className="citation-badge">
+                        <Quote size={13} />
+                        {pub.citationCount} {pub.citationCount === 1 ? t('publications.citation') : t('publications.citations')}
+                      </span>
                     )}
-                    {i < pub.authors.length - 1 && ', '}
-                  </React.Fragment>
-                ))}
-              </div>
+                    {pub.journalQuartile && (
+                      <span className="quartile-badge">
+                        {t('publications.quartile')} {pub.journalQuartile}
+                      </span>
+                    )}
+                  </div>
 
-              {/* Venue */}
-              <div className="mb-3" style={{ color: 'var(--accent-primary)', fontWeight: 600, fontSize: '0.95rem' }}>
-                {pub.venue}
-              </div>
-              {pub.journalQuartile && (
-                <p className="citation-note">
-                  {pub.journalRankSource} · {pub.journalRankYear} {pub.journalQuartile} · {t('publications.checked')} {pub.journalRankChecked}
-                </p>
-              )}
+                  <h3 style={{ fontSize: '1.25rem', lineHeight: 1.35, marginBottom: '0.75rem' }}>
+                    <a href={pub.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-primary)' }}>
+                      {content(pub.id, 'title', pub.title)}
+                    </a>
+                  </h3>
 
-              {/* Abstract */}
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem', marginBottom: '1.25rem', lineHeight: 1.6 }}>
-                {content(pub.id, 'abstract', pub.abstract)}
-              </p>
+                  {/* Bold Author List */}
+                  <div className="text-sm mb-2" style={{ color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+                    {pub.authors.map((author, i) => (
+                      <React.Fragment key={i}>
+                        {author.highlight ? (
+                          <strong style={{ color: 'var(--text-primary)', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationColor: 'var(--accent-primary)' }}>
+                            {author.name}
+                          </strong>
+                        ) : (
+                          <span>{author.name}</span>
+                        )}
+                        {i < pub.authors.length - 1 && ', '}
+                      </React.Fragment>
+                    ))}
+                  </div>
 
-              {/* Keywords */}
-              <div className="flex gap-2 mb-4" style={{ flexWrap: 'wrap' }}>
-                {content(pub.id, 'keywords', pub.keywords).map((kw, i) => (
-                  <span key={i} className="alias-chip" style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}>
-                    <Tag size={11} style={{ marginRight: 3, opacity: 0.7 }} />
-                    {kw}
-                  </span>
-                ))}
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex gap-3 items-center" style={{ flexWrap: 'wrap', borderTop: '1px solid var(--border)', paddingTop: '1.25rem' }}>
-                <a 
-                  href={pub.link} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="btn-primary" 
-                  style={{ padding: '0.6rem 1.25rem', fontSize: '0.875rem' }}
-                >
-                  {t('publications.read')} <ExternalLink size={15} />
-                </a>
-
-                {pub.certificateUrl && (
-                  <a
-                    href={pub.certificateUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary"
-                    style={{ padding: '0.6rem 1.25rem', fontSize: '0.875rem' }}
-                  >
-                    {t('publications.certificate')} <ExternalLink size={15} />
-                  </a>
-                )}
-
-                {pub.posterUrl && (
-                  <a
-                    href={pub.posterUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary"
-                    style={{ padding: '0.6rem 1.25rem', fontSize: '0.875rem' }}
-                  >
-                    {t('publications.poster')} <FileText size={15} aria-hidden="true" />
-                  </a>
-                )}
-
-                {pub.sourceCodeUrl && (
-                  <a
-                    href={pub.sourceCodeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary"
-                    style={{ padding: '0.6rem 1.25rem', fontSize: '0.875rem' }}
-                  >
-                    {t('publications.sourceCode')} <span aria-hidden="true"><GithubIcon size={15} /></span>
-                  </a>
-                )}
-
-                {pub.datasetUrl && (
-                  <a
-                    href={pub.datasetUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-secondary"
-                    style={{ padding: '0.6rem 1.25rem', fontSize: '0.875rem' }}
-                  >
-                    {t('publications.dataset')}
-                    <img
-                      src={pub.datasetIconUrl}
-                      width="18"
-                      height="18"
-                      alt=""
-                      aria-hidden="true"
-                    />
-                  </a>
-                )}
-
-                <button 
-                  type="button"
-                  onClick={() => handleCopyBibtex(pub.id, pub.bibtex)}
-                  className="icon-btn" 
-                  style={{ width: 'auto', padding: '0.6rem 1rem', gap: '0.4rem', fontSize: '0.85rem', fontWeight: 500 }}
-                  title={t('publications.copy')}
-                >
-                  {copiedId === pub.id ? (
-                    <>
-                      <Check size={16} style={{ color: 'var(--success)' }} />
-                      <span style={{ color: 'var(--success)' }}>{t('publications.copied')}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={16} />
-                      <span>{t('publications.copy')}</span>
-                    </>
+                  {/* Venue */}
+                  <div className="mb-3" style={{ color: 'var(--accent-primary)', fontWeight: 600, fontSize: '0.95rem' }}>
+                    {pub.venue}
+                  </div>
+                  {pub.journalQuartile && (
+                    <p className="citation-note">
+                      {pub.journalRankSource} · {pub.journalRankYear} {pub.journalQuartile} · {t('publications.checked')} {pub.journalRankChecked}
+                    </p>
                   )}
-                </button>
 
-                <button 
-                  type="button"
-                  onClick={() => toggleBibtex(pub.id)}
-                  className="icon-btn" 
-                  style={{ width: 'auto', padding: '0.6rem 1rem', gap: '0.4rem', fontSize: '0.85rem', fontWeight: 500 }}
-                  aria-expanded={Boolean(expandedBibtex[pub.id])}
-                  aria-controls={`bibtex-${pub.id}`}
-                >
-                  <FileCode size={16} />
-                  <span>{expandedBibtex[pub.id] ? t('publications.hide') : t('publications.show')}</span>
-                </button>
-              </div>
+                  {/* Abstract */}
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.925rem', marginBottom: '1.25rem', lineHeight: 1.6 }}>
+                    {content(pub.id, 'abstract', pub.abstract)}
+                  </p>
 
-              {/* Expandable BibTeX preview */}
-              {expandedBibtex[pub.id] && (
-                <motion.div 
-                  id={`bibtex-${pub.id}`}
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  className="mt-4"
-                  style={{ 
-                    background: 'var(--surface-muted)', 
-                    border: '1px solid var(--border)', 
-                    borderRadius: '12px', 
-                    padding: '1rem', 
-                    fontFamily: 'monospace', 
-                    fontSize: '0.825rem',
-                    overflowX: 'auto',
-                    whiteSpace: 'pre-wrap'
-                  }}
-                >
-                  {pub.bibtex}
-                </motion.div>
-              )}
-            </motion.div>
+                  {/* Keywords */}
+                  <div className="flex gap-2 mb-4" style={{ flexWrap: 'wrap' }}>
+                    {content(pub.id, 'keywords', pub.keywords).map((kw, i) => (
+                      <span key={i} className="alias-chip" style={{ fontSize: '0.75rem', padding: '0.2rem 0.5rem' }}>
+                        <Tag size={11} style={{ marginRight: 3, opacity: 0.7 }} />
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="flex gap-3 items-center" style={{ flexWrap: 'wrap', borderTop: '1px solid var(--border)', paddingTop: '1.25rem' }}>
+                    <a 
+                      href={pub.link} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="btn-primary" 
+                      style={{ padding: '0.6rem 1.25rem', fontSize: '0.875rem' }}
+                    >
+                      {t('publications.read')} <ExternalLink size={15} />
+                    </a>
+
+                    {pub.certificateUrl && (
+                      <a
+                        href={pub.certificateUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                        style={{ padding: '0.6rem 1.25rem', fontSize: '0.875rem' }}
+                      >
+                        {t('publications.certificate')} <ExternalLink size={15} />
+                      </a>
+                    )}
+
+                    {pub.posterUrl && (
+                      <a
+                        href={pub.posterUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                        style={{ padding: '0.6rem 1.25rem', fontSize: '0.875rem' }}
+                      >
+                        {t('publications.poster')} <FileText size={15} aria-hidden="true" />
+                      </a>
+                    )}
+
+                    {pub.sourceCodeUrl && (
+                      <a
+                        href={pub.sourceCodeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                        style={{ padding: '0.6rem 1.25rem', fontSize: '0.875rem' }}
+                      >
+                        {t('publications.sourceCode')} <span aria-hidden="true"><GithubIcon size={15} /></span>
+                      </a>
+                    )}
+
+                    {pub.datasetUrl && (
+                      <a
+                        href={pub.datasetUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                        style={{ padding: '0.6rem 1.25rem', fontSize: '0.875rem' }}
+                      >
+                        {t('publications.dataset')}
+                        <img
+                          src={pub.datasetIconUrl}
+                          width="18"
+                          height="18"
+                          alt=""
+                          aria-hidden="true"
+                        />
+                      </a>
+                    )}
+
+                    <button 
+                      type="button"
+                      onClick={() => handleCopyBibtex(pub.id, pub.bibtex)}
+                      className="icon-btn" 
+                      style={{ width: 'auto', padding: '0.6rem 1rem', gap: '0.4rem', fontSize: '0.85rem', fontWeight: 500 }}
+                      title={t('publications.copy')}
+                    >
+                      {copiedId === pub.id ? (
+                        <>
+                          <Check size={16} style={{ color: 'var(--success)' }} />
+                          <span style={{ color: 'var(--success)' }}>{t('publications.copied')}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy size={16} />
+                          <span>{t('publications.copy')}</span>
+                        </>
+                      )}
+                    </button>
+
+                    <button 
+                      type="button"
+                      onClick={() => toggleBibtex(pub.id)}
+                      className="icon-btn" 
+                      style={{ width: 'auto', padding: '0.6rem 1rem', gap: '0.4rem', fontSize: '0.85rem', fontWeight: 500 }}
+                      aria-expanded={Boolean(expandedBibtex[pub.id])}
+                      aria-controls={`bibtex-${pub.id}`}
+                    >
+                      <FileCode size={16} />
+                      <span>{expandedBibtex[pub.id] ? t('publications.hide') : t('publications.show')}</span>
+                    </button>
+                  </div>
+
+                  {/* Expandable BibTeX preview */}
+                  {expandedBibtex[pub.id] && (
+                    <motion.div 
+                      id={`bibtex-${pub.id}`}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      className="mt-4"
+                      style={{ 
+                        background: 'var(--surface-muted)', 
+                        border: '1px solid var(--border)', 
+                        borderRadius: '12px', 
+                        padding: '1rem', 
+                        fontFamily: 'monospace', 
+                        fontSize: '0.825rem',
+                        overflowX: 'auto',
+                        whiteSpace: 'pre-wrap'
+                      }}
+                    >
+                      {pub.bibtex}
+                    </motion.div>
+                  )}
+                  </li>
+                ))}
+              </ul>
+            </YearCard>
           ))
         )}
       </div>
