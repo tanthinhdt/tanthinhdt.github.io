@@ -297,6 +297,15 @@ export const awardsData = [
     fullImageUrl: publicAsset("awards/fpt-university-excellent-student-spring-2023-large.jpg")
   },
   {
+    id: "award-fptu-top-5-major-group-spring-2023",
+    title: "Top 5 of Major Group, Spring 2023",
+    organization: "FPT University",
+    year: "2023",
+    description: "Honored by FPT University as one of the top 5 students in the major group for the Spring 2023 semester.",
+    imageUrl: publicAsset("awards/fpt-university-top-5-major-group-spring-2023.jpg"),
+    fullImageUrl: publicAsset("awards/fpt-university-top-5-major-group-spring-2023-large.jpg")
+  },
+  {
     id: "award-fptu-excellent-student-summer-2022",
     title: "Excellent Student of Semester, Summer 2022",
     organization: "FPT University",
@@ -304,6 +313,15 @@ export const awardsData = [
     description: "Received a Certificate of Merit from FPT University as an Excellent Student of the Summer 2022 semester.",
     imageUrl: publicAsset("awards/fpt-university-excellent-student-summer-2022.jpg"),
     fullImageUrl: publicAsset("awards/fpt-university-excellent-student-summer-2022-large.jpg")
+  },
+  {
+    id: "award-fptu-top-5-major-group-summer-2022",
+    title: "Top 5 of Major Group, Summer 2022",
+    organization: "FPT University",
+    year: "2022",
+    description: "Honored at the FPT University Student Achievement Awards as one of the top 5 students in the major group for the Summer 2022 semester.",
+    imageUrl: publicAsset("awards/fpt-university-top-5-major-group-summer-2022.jpg"),
+    fullImageUrl: publicAsset("awards/fpt-university-top-5-major-group-summer-2022-large.jpg")
   },
   {
     id: "award-fptu-honorable-student-spring-2022",
