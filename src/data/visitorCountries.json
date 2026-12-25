@@ -30,6 +30,11 @@
       "code": "PL",
       "name": "Poland",
       "visitors": 1
+    },
+    {
+      "code": "SG",
+      "name": "Singapore",
+      "visitors": 1
     }
   ]
 }
