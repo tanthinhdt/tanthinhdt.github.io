@@ -1,4 +1,35 @@
 {
-  "updated": null,
-  "countries": []
+  "updated": "2026-12-25",
+  "countries": [
+    {
+      "code": "KR",
+      "name": "South Korea",
+      "visitors": 19
+    },
+    {
+      "code": "US",
+      "name": "United States",
+      "visitors": 9
+    },
+    {
+      "code": "VN",
+      "name": "Vietnam",
+      "visitors": 4
+    },
+    {
+      "code": "TW",
+      "name": "Taiwan",
+      "visitors": 2
+    },
+    {
+      "code": "JP",
+      "name": "Japan",
+      "visitors": 1
+    },
+    {
+      "code": "PL",
+      "name": "Poland",
+      "visitors": 1
+    }
+  ]
 }
