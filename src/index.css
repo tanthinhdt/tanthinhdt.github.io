@@ -19,6 +19,8 @@
   --residue-hydrophobic: #1f55a0;
   --residue-polar: #216b3c;
   --residue-basic: #a8361f;
+  --residue-acidic: #6d28d9;
+  --residue-special: #5a706d;
 
   --shadow-hover: 0 8px 24px -12px rgba(16, 48, 47, 0.28);
   --focus-ring: rgba(11, 105, 99, 0.18);
@@ -54,6 +56,8 @@
   --residue-hydrophobic: #8db9f2;
   --residue-polar: #7ed7a0;
   --residue-basic: #ff9f8a;
+  --residue-acidic: #c77dff;
+  --residue-special: #a9bfbc;
 
   --shadow-hover: 0 10px 28px -12px rgba(0, 0, 0, 0.7);
   --focus-ring: rgba(85, 207, 192, 0.22);
@@ -1248,107 +1252,102 @@ a:hover {
 }
 
 .visitor-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 2.5rem;
-}
-
-.visitor-countries-panel {
-  padding: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .visitor-map-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.8fr);
+  grid-template-columns: minmax(0, 1.9fr) minmax(210px, 0.8fr);
   align-items: center;
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 .visitor-map {
-  width: 100%;
+  position: relative;
   min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: rgba(125, 125, 125, 0.04);
+  /* The outlines' own shape, so nothing moves when they load. */
+  aspect-ratio: 800 / 349;
 }
 
 .visitor-map svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
 .visitor-map-country {
-  transition: fill 0.2s ease;
+  fill: var(--border);
+  stroke: var(--surface);
+  stroke-width: 0.5;
 }
 
-.visitor-map-marker {
+.visitor-map-country.is-visited {
+  fill: color-mix(in srgb, var(--accent-primary) 30%, var(--border));
+}
+
+.visitor-map-bubble {
   fill: var(--accent-primary);
-  opacity: 0.25;
-  stroke: var(--accent-primary);
-  stroke-width: 1;
-  animation: visitorPulse 2.5s ease-out infinite;
+  fill-opacity: 0.8;
+  stroke: var(--surface);
+  stroke-width: 2;
 }
 
-.visitor-map-marker-core {
-  fill: var(--accent-primary);
+g:hover > .visitor-map-bubble {
+  fill-opacity: 1;
 }
 
-@keyframes visitorPulse {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 0.8; }
+.visitor-map-tooltip {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: var(--shadow-hover);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.visitor-map-tooltip strong {
+  color: var(--text-primary);
 }
 
 .visitor-country-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.75rem;
+  list-style: none;
 }
 
 .visitor-country {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  gap: 0.65rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
   color: var(--text-secondary);
+  font-size: 0.92rem;
 }
 
-.visitor-country-name {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
-.visitor-flag {
-  font-size: 1.25rem;
-  line-height: 1;
+.visitor-country:last-child {
+  border-bottom: 0;
 }
 
 .visitor-country strong {
   color: var(--text-primary);
-  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .visitor-data-note {
-  color: var(--text-muted);
-  font-size: 0.75rem;
   margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
 }
 
 @media (max-width: 760px) {
   .visitor-map-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .visitor-country-list {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
   }
 }
 
@@ -1356,6 +1355,8 @@ a:hover {
 .residue--hydrophobic { --residue: var(--residue-hydrophobic); }
 .residue--polar { --residue: var(--residue-polar); }
 .residue--basic { --residue: var(--residue-basic); }
+.residue--acidic { --residue: var(--residue-acidic); }
+.residue--special { --residue: var(--residue-special); }
 
 .brand {
   display: inline-flex;
@@ -1405,7 +1406,7 @@ a:hover {
 
 .residue-strip {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns, 8), minmax(0, 1fr));
   gap: 4px;
   list-style: none;
 }
@@ -1509,6 +1510,90 @@ a:hover {
 .wheel-caption {
   fill: var(--text-muted);
   font-size: 11px;
+}
+
+.residue.is-swapped {
+  border-bottom-style: dashed;
+}
+
+.sequence-track .peptide-notes {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+}
+
+.peptide-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.peptide-facts dt {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.peptide-facts dd {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.peptide-form {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.peptide-form label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.peptide-form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.peptide-input {
+  flex: 1 1 200px;
+  max-width: 340px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--text-muted);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.peptide-input[aria-invalid] {
+  border-color: var(--residue-basic);
+}
+
+.peptide-form-row .helix-btn {
+  height: 44px;
+}
+
+.peptide-error,
+.peptide-hint {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+}
+
+.peptide-error {
+  color: var(--residue-basic);
+}
+
+.peptide-hint {
+  color: var(--text-muted);
 }
 
 /* 3D helix viewer */

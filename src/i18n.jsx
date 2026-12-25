@@ -24,8 +24,10 @@ const translations = {
       experience: 'Experience', awards: 'Awards', details: 'Details', visitorMap: 'Visitors by Country',
       grade: 'Grade:', interest1: 'Anticancer Peptides', interest2: 'Peptide Prediction', interest3: 'Medical Imaging', interest4: 'Biomedical AI', visitors: 'Visitors around the world', visitorsLabel: 'World map showing visitor countries', countryList: 'Visitor countries ranked by visitors', conference: 'Conference', journal: 'Journal'
     },
-    viewer: { title: '3D model', spin: 'Spin', labels: 'Labels', reset: 'Reset view', loading: 'Loading 3D model…', unavailable: '3D view is not available in this browser.', alt: 'Interactive 3D model of an idealized alpha-helix of TANTHINH. Residues are coloured by class and labelled T1 to H8.', caption: 'Idealized α-helix (φ −57°, ψ −47° for every residue), not an experimental structure or a prediction. A free 8-residue peptide is usually disordered. Dashed lines are backbone hydrogen bonds between residue i and i+4. Drag to rotate.' },
-    figure: { kicker: 'Sequence view', caption: 'My name, Tan Thinh, written in one-letter amino-acid code.', hydrophobic: 'Hydrophobic', polar: 'Polar uncharged', basic: 'Basic', wheel: 'Helical wheel of the eight residues TANTHINH, placed 100 degrees apart' },
+    viewer: { title: '3D model', spin: 'Spin', labels: 'Labels', reset: 'Reset view', loading: 'Loading 3D model…', unavailable: '3D view is not available in this browser.', alt: 'Interactive 3D model of an idealized alpha-helix of {sequence}. Residues are coloured by class and labelled {first} to {last}.', caption: 'Idealized α-helix (φ −57°, ψ −47° for every residue), not an experimental structure or a prediction. A free {count}-residue peptide is usually disordered.', bonds: 'Dashed lines are backbone hydrogen bonds between residue i and i+4.', proline: 'Proline has no N–H to donate, so its bond is missing and it would bend a real helix.', drag: 'Drag to rotate.' },
+    figure: { kicker: 'Sequence view', caption: 'My name, Tan Thinh, written in one-letter amino-acid code.', hydrophobic: 'Hydrophobic', polar: 'Polar uncharged', basic: 'Basic', acidic: 'Acidic', special: 'Special', captionCustom: '{name}, written in one-letter amino-acid code.', wheel: 'Helical wheel of {sequence}: {count} residues placed 100 degrees apart' },
+    peptide: { label: 'Turn your name into a peptide', placeholder: 'Your name', build: 'Build peptide', copy: 'Copy link', copied: 'Link copied', copyFailed: 'Unable to copy the link.', reset: 'Back to Tan Thinh', privacy: 'Your name stays in your browser unless you share the link.', short: 'Enter at least two letters.', script: 'Please use Latin letters, for example “Jinseong”.', swapped: 'Letters outside the 20 standard amino acids use a close match: {swaps}.', truncated: 'Only the first {max} letters are used.', length: 'Residues', mass: 'Average mass', charge: 'Net charge, pH 7', hydropathy: 'Hydropathy (GRAVY)' },
+    visitorMap: { intro: 'Visitors by country since the site launched.', updated: 'Last updated {date}. Larger bubbles mean more visitors.', unavailable: 'The map could not be loaded.' },
     experience: {
       tag: 'Career & Experience', title: 'Professional', titleAccent: 'Experience',
       description: 'My journey in AI engineering, data annotation, and quality assurance.',
@@ -84,8 +86,10 @@ const translations = {
       experience: 'Kinh nghiệm', awards: 'Giải thưởng', details: 'Chi tiết', visitorMap: 'Khách truy cập theo quốc gia',
       grade: 'Xếp loại:', interest1: 'Peptide kháng ung thư', interest2: 'Dự đoán peptide', interest3: 'Ảnh y sinh', interest4: 'AI y sinh', visitors: 'Khách truy cập trên toàn thế giới', visitorsLabel: 'Bản đồ thế giới thể hiện các quốc gia của khách truy cập', countryList: 'Các quốc gia được xếp hạng theo số khách', conference: 'Hội nghị', journal: 'Tạp chí'
     },
-    viewer: { title: 'Mô hình 3D', spin: 'Xoay', labels: 'Nhãn', reset: 'Đặt lại góc nhìn', loading: 'Đang tải mô hình 3D…', unavailable: 'Trình duyệt này không hỗ trợ khung nhìn 3D.', alt: 'Mô hình 3D tương tác của chuỗi xoắn α lý tưởng TANTHINH. Các gốc được tô màu theo nhóm và gắn nhãn từ T1 đến H8.', caption: 'Xoắn α lý tưởng (φ −57°, ψ −47° cho mọi gốc), không phải cấu trúc thực nghiệm hay dự đoán. Peptide 8 gốc tự do thường không có cấu trúc cố định. Các đường đứt nét là liên kết hydro của khung chính giữa gốc i và i+4. Kéo chuột để xoay.' },
-    figure: { kicker: 'Trình tự', caption: 'Tên tôi, Tan Thinh, viết bằng mã amino acid một chữ cái.', hydrophobic: 'Kỵ nước', polar: 'Phân cực không tích điện', basic: 'Tính bazơ', wheel: 'Biểu đồ bánh xe xoắn của tám gốc TANTHINH, cách nhau 100 độ' },
+    viewer: { title: 'Mô hình 3D', spin: 'Xoay', labels: 'Nhãn', reset: 'Đặt lại góc nhìn', loading: 'Đang tải mô hình 3D…', unavailable: 'Trình duyệt này không hỗ trợ khung nhìn 3D.', alt: 'Mô hình 3D tương tác của chuỗi xoắn α lý tưởng {sequence}. Các gốc được tô màu theo nhóm và gắn nhãn từ {first} đến {last}.', caption: 'Xoắn α lý tưởng (φ −57°, ψ −47° cho mọi gốc), không phải cấu trúc thực nghiệm hay dự đoán. Peptide {count} gốc tự do thường không có cấu trúc cố định.', bonds: 'Các đường đứt nét là liên kết hydro của khung chính giữa gốc i và i+4.', proline: 'Proline không có N–H để tạo liên kết nên thiếu một đường đứt nét và sẽ làm cong chuỗi xoắn thật.', drag: 'Kéo chuột để xoay.' },
+    figure: { kicker: 'Trình tự', caption: 'Tên tôi, Tan Thinh, viết bằng mã amino acid một chữ cái.', hydrophobic: 'Kỵ nước', polar: 'Phân cực không tích điện', basic: 'Tính bazơ', acidic: 'Tính axit', special: 'Đặc biệt', captionCustom: '{name}, viết bằng mã amino acid một chữ cái.', wheel: 'Biểu đồ bánh xe xoắn của {sequence}: {count} gốc cách nhau 100 độ' },
+    peptide: { label: 'Biến tên bạn thành một peptide', placeholder: 'Tên của bạn', build: 'Tạo peptide', copy: 'Sao chép liên kết', copied: 'Đã sao chép', copyFailed: 'Không thể sao chép liên kết.', reset: 'Về Tan Thinh', privacy: 'Tên bạn chỉ nằm trong trình duyệt, trừ khi bạn chia sẻ liên kết.', short: 'Hãy nhập ít nhất hai chữ cái.', script: 'Vui lòng dùng chữ cái Latinh, ví dụ “Jinseong”.', swapped: 'Các chữ cái không thuộc 20 amino acid chuẩn được thay bằng gốc gần nhất: {swaps}.', truncated: 'Chỉ dùng {max} chữ cái đầu tiên.', length: 'Số gốc', mass: 'Khối lượng trung bình', charge: 'Điện tích ở pH 7', hydropathy: 'Độ kỵ nước (GRAVY)' },
+    visitorMap: { intro: 'Số khách truy cập theo quốc gia kể từ khi trang web ra mắt.', updated: 'Cập nhật lần cuối {date}. Hình tròn càng lớn, số khách càng nhiều.', unavailable: 'Không thể tải bản đồ.' },
     experience: {
       tag: 'Sự nghiệp & Kinh nghiệm', title: 'Kinh nghiệm', titleAccent: 'chuyên môn',
       description: 'Hành trình của tôi trong kỹ thuật AI, gán nhãn dữ liệu và đảm bảo chất lượng.',
@@ -144,8 +148,10 @@ const translations = {
       experience: '경력', awards: '수상', details: '자세히', visitorMap: '국가별 방문자',
       grade: '성적:', interest1: '항암 펩타이드', interest2: '펩타이드 예측', interest3: '의료 영상', interest4: '바이오메디컬 AI', visitors: '전 세계 방문자', visitorsLabel: '방문 국가를 보여주는 세계 지도', countryList: '방문자 수 기준 국가 순위', conference: '학술대회', journal: '저널'
     },
-    viewer: { title: '3D 모델', spin: '회전', labels: '라벨', reset: '시점 초기화', loading: '3D 모델을 불러오는 중…', unavailable: '이 브라우저에서는 3D 보기를 사용할 수 없습니다.', alt: '이상적인 α-나선으로 만든 TANTHINH의 대화형 3D 모델입니다. 잔기는 종류별로 색을 입히고 T1부터 H8까지 표시했습니다.', caption: '이상적인 α-나선 모델(모든 잔기에서 φ −57°, ψ −47°)이며 실험으로 얻은 구조나 예측이 아닙니다. 자유 상태의 8잔기 펩타이드는 보통 일정한 구조를 갖지 않습니다. 점선은 잔기 i와 i+4 사이의 주쇄 수소 결합입니다. 드래그하여 회전하세요.' },
-    figure: { kicker: '서열 보기', caption: '제 이름 Tan Thinh를 아미노산 한 글자 코드로 표기했습니다.', hydrophobic: '소수성', polar: '극성 비전하', basic: '염기성', wheel: '100도 간격으로 배치한 8개 잔기 TANTHINH의 나선 바퀴 그림' },
+    viewer: { title: '3D 모델', spin: '회전', labels: '라벨', reset: '시점 초기화', loading: '3D 모델을 불러오는 중…', unavailable: '이 브라우저에서는 3D 보기를 사용할 수 없습니다.', alt: '이상적인 α-나선으로 만든 {sequence}의 대화형 3D 모델입니다. 잔기는 종류별로 색을 입히고 {first}부터 {last}까지 표시했습니다.', caption: '이상적인 α-나선 모델(모든 잔기에서 φ −57°, ψ −47°)이며 실험으로 얻은 구조나 예측이 아닙니다. 자유 상태의 {count}잔기 펩타이드는 보통 일정한 구조를 갖지 않습니다.', bonds: '점선은 잔기 i와 i+4 사이의 주쇄 수소 결합입니다.', proline: '프롤린은 내어줄 N–H가 없어 해당 결합이 빠지며, 실제 나선이라면 그 자리에서 꺾입니다.', drag: '드래그하여 회전하세요.' },
+    figure: { kicker: '서열 보기', caption: '제 이름 Tan Thinh를 아미노산 한 글자 코드로 표기했습니다.', hydrophobic: '소수성', polar: '극성 비전하', basic: '염기성', acidic: '산성', special: '특수', captionCustom: '{name}: 아미노산 한 글자 코드로 표기했습니다.', wheel: '100도 간격으로 배치한 {count}개 잔기 {sequence}의 나선 바퀴 그림' },
+    peptide: { label: '내 이름을 펩타이드로 만들기', placeholder: '이름', build: '펩타이드 만들기', copy: '링크 복사', copied: '링크 복사됨', copyFailed: '링크를 복사할 수 없습니다.', reset: 'Tan Thinh로 돌아가기', privacy: '링크를 공유하지 않는 한 이름은 브라우저 밖으로 전송되지 않습니다.', short: '두 글자 이상 입력하세요.', script: '로마자로 입력하세요. 예: “Jinseong”', swapped: '표준 아미노산 20종에 없는 글자는 가까운 잔기로 바꿨습니다: {swaps}.', truncated: '처음 {max}글자만 사용합니다.', length: '잔기 수', mass: '평균 분자량', charge: '순전하 (pH 7)', hydropathy: '소수성 지수 (GRAVY)' },
+    visitorMap: { intro: '사이트 공개 이후 국가별 방문자 수입니다.', updated: '{date} 업데이트. 원이 클수록 방문자가 많습니다.', unavailable: '지도를 불러올 수 없습니다.' },
     experience: {
       tag: '경력 및 경험', title: '전문', titleAccent: '경력',
       description: 'AI 엔지니어링, 데이터 주석 및 품질 보증 분야에서의 여정입니다.',
@@ -321,7 +327,11 @@ export function LanguageProvider({ children }) {
   const value = useMemo(() => ({
     language,
     setLanguage,
-    t: (key) => key.split('.').reduce((result, part) => result?.[part], translations[language]) ?? key,
+    // Replaces {placeholders} in the text with the given values.
+    t: (key, values) => {
+      const text = key.split('.').reduce((result, part) => result?.[part], translations[language]) ?? key;
+      return values ? text.replace(/\{(\w+)\}/g, (_, name) => values[name]) : text;
+    },
     content: (id, field, fallback) => contentTranslations[language]?.[id]?.[field] ?? fallback,
     formatPeriod: (period) => {
       if (language === 'en') return period;

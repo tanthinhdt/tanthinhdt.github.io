@@ -1,18 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause, RotateCcw, Tags } from 'lucide-react';
-import { helixPdb } from '../data/helixModel';
+import { buildHelixPdb, hydrogenBonds } from '../peptide/helix';
+import { aminoAcids } from '../peptide/sequence';
 import { useLanguage } from '../useLanguage';
-
-const RESIDUES = [
-  { resi: 1, letter: 'T', kind: 'polar' },
-  { resi: 2, letter: 'A', kind: 'hydrophobic' },
-  { resi: 3, letter: 'N', kind: 'polar' },
-  { resi: 4, letter: 'T', kind: 'polar' },
-  { resi: 5, letter: 'H', kind: 'basic' },
-  { resi: 6, letter: 'I', kind: 'hydrophobic' },
-  { resi: 7, letter: 'N', kind: 'polar' },
-  { resi: 8, letter: 'H', kind: 'basic' }
-];
 
 function readPalette() {
   const css = getComputedStyle(document.documentElement);
@@ -21,6 +11,8 @@ function readPalette() {
     hydrophobic: read('--residue-hydrophobic'),
     polar: read('--residue-polar'),
     basic: read('--residue-basic'),
+    acidic: read('--residue-acidic'),
+    special: read('--residue-special'),
     text: read('--text-primary'),
     muted: read('--text-muted'),
     surface: read('--surface')
@@ -28,14 +20,15 @@ function readPalette() {
 }
 
 // Draws the model in the current theme colours. Safe to call repeatedly.
-function drawScene(viewer, { labels }) {
+function drawScene(viewer, { sequence, labels, width }) {
   const palette = readPalette();
+  const residues = [...sequence].map((letter, index) => ({ resi: index + 1, letter, kind: aminoAcids[letter].kind }));
 
   viewer.removeAllLabels();
   viewer.removeAllShapes();
   viewer.setStyle({}, {});
 
-  for (const { resi, kind } of RESIDUES) {
+  for (const { resi, kind } of residues) {
     viewer.setStyle(
       { resi },
       {
@@ -45,10 +38,9 @@ function drawScene(viewer, { labels }) {
     );
   }
 
-  // Backbone hydrogen bonds, O(i) to N(i+4): the signature of an alpha-helix.
-  for (let resi = 1; resi <= 4; resi += 1) {
-    const [donor] = viewer.selectedAtoms({ resi: resi + 4, atom: 'N' });
-    const [acceptor] = viewer.selectedAtoms({ resi, atom: 'O' });
+  for (const bond of hydrogenBonds(sequence)) {
+    const [donor] = viewer.selectedAtoms({ resi: bond.donor, atom: 'N' });
+    const [acceptor] = viewer.selectedAtoms({ resi: bond.acceptor, atom: 'O' });
     if (!donor || !acceptor) continue;
     viewer.addLine({
       start: { x: acceptor.x, y: acceptor.y, z: acceptor.z },
@@ -61,11 +53,13 @@ function drawScene(viewer, { labels }) {
   }
 
   if (labels) {
-    for (const { resi, letter } of RESIDUES) {
+    // Smaller text keeps long names readable on narrow screens.
+    const fontSize = Math.max(9, Math.min(13, (0.6 * width) / residues.length));
+    for (const { resi, letter } of residues) {
       viewer.addLabel(`${letter}${resi}`, {
         position: viewer.selectedAtoms({ resi, atom: 'CA' })[0],
         fontColor: palette.text,
-        fontSize: 13,
+        fontSize,
         backgroundColor: palette.surface,
         backgroundOpacity: 0.85,
         borderThickness: 0,
@@ -79,7 +73,28 @@ function drawScene(viewer, { labels }) {
   viewer.render();
 }
 
-export default function HelixViewer() {
+// Turns the helix side-on and fits it to the frame. Its axis is the x axis, so
+// the height allows for every side chain swinging round as the model spins.
+function resetCamera(viewer, frame) {
+  viewer.zoomTo();
+  const atoms = viewer.selectedAtoms({});
+  const xs = atoms.map(({ x }) => x);
+  const left = Math.min(...xs);
+  const right = Math.max(...xs);
+  const radius = Math.max(...atoms.map(({ y, z }) => Math.hypot(y, z)));
+
+  // A view is [x, y, z, zoom, then a rotation quaternion].
+  const [, , , zoom] = viewer.getView();
+  viewer.setView([-(left + right) / 2, 0, 0, zoom, 0, 0, 0, 1]);
+
+  const centre = (left + right) / 2;
+  const [start, end] = viewer.modelToScreen([{ x: centre, y: 0, z: 0 }, { x: centre + 1, y: 0, z: 0 }]);
+  const pixelsPerAngstrom = Math.abs(end.x - start.x);
+  const fit = Math.min(frame.clientWidth / (right - left), frame.clientHeight / (2 * radius));
+  viewer.zoom((0.8 * fit) / pixelsPerAngstrom);
+}
+
+export default function HelixViewer({ sequence }) {
   const { t } = useLanguage();
   const frameRef = useRef(null);
   const canvasRef = useRef(null);
@@ -101,9 +116,6 @@ export default function HelixViewer() {
         const $3Dmol = await import('3dmol');
         if (cancelled) return;
         const viewer = $3Dmol.createViewer(canvasHost, { backgroundAlpha: 0, antialias: true });
-        viewer.addModel(helixPdb, 'pdb');
-        viewer.zoomTo();
-        viewer.zoom(1.25);
         viewerRef.current = viewer;
         // Spin by default, unless the visitor asks their system to reduce motion.
         setSpinning(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -160,8 +172,17 @@ export default function HelixViewer() {
   }, [status]);
 
   useEffect(() => {
-    if (status === 'ready') drawScene(viewerRef.current, { labels });
-  }, [status, labels, themeTick]);
+    if (status !== 'ready') return;
+    const viewer = viewerRef.current;
+    viewer.removeAllModels();
+    viewer.addModel(buildHelixPdb(sequence), 'pdb');
+    resetCamera(viewer, frameRef.current);
+  }, [status, sequence]);
+
+  // Runs after the model above is in place.
+  useEffect(() => {
+    if (status === 'ready') drawScene(viewerRef.current, { sequence, labels, width: frameRef.current.clientWidth });
+  }, [status, sequence, labels, themeTick]);
 
   useEffect(() => {
     if (status !== 'ready') return;
@@ -173,10 +194,18 @@ export default function HelixViewer() {
   const resetView = () => {
     const viewer = viewerRef.current;
     if (!viewer) return;
-    viewer.zoomTo();
-    viewer.zoom(1.25);
+    resetCamera(viewer, frameRef.current);
     viewer.render();
   };
+
+  const last = sequence.length;
+  const caption = [
+    t('viewer.caption', { count: last }),
+    hydrogenBonds(sequence).length > 0 && t('viewer.bonds'),
+    // In the first turn no bond is lost, so proline fits there.
+    sequence.includes('P', 4) && t('viewer.proline'),
+    t('viewer.drag')
+  ].filter(Boolean).join(' ');
 
   return (
     <div className="helix-viewer" aria-labelledby="helix-title">
@@ -198,7 +227,7 @@ export default function HelixViewer() {
         </div>
       </div>
 
-      <div ref={frameRef} className="helix-frame" role="img" aria-label={t('viewer.alt')}>
+      <div ref={frameRef} className="helix-frame" role="img" aria-label={t('viewer.alt', { sequence, first: `${sequence[0]}1`, last: `${sequence[last - 1]}${last}` })}>
         <div ref={canvasRef} className="helix-canvas" />
         {status !== 'ready' && (
           <p className="helix-status" role="status">
@@ -207,7 +236,7 @@ export default function HelixViewer() {
         )}
       </div>
 
-      <p className="helix-note">{t('viewer.caption')}</p>
+      <p className="helix-note">{caption}</p>
     </div>
   );
 }

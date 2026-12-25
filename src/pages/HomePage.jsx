@@ -9,6 +9,7 @@ import {
   Dna,
   Microscope,
   ExternalLink,
+  Globe,
   GraduationCap,
   Mail,
   MapPin,
@@ -16,6 +17,7 @@ import {
 } from 'lucide-react';
 import { SequenceFigure } from '../components/Peptide';
 import ResearchVisual from '../components/ResearchVisual';
+import VisitorMap, { hasVisitorData } from '../components/VisitorMap';
 import { GithubIcon, LinkedinIcon, OrcidIcon } from '../components/Icons';
 import {
   awardsData,
@@ -344,6 +346,20 @@ export default function HomePage() {
           </div>
         </div>
       </motion.section>
+
+      {hasVisitorData && (
+        <section className="section visitors-section">
+          <div className="container">
+            <div className="visitor-heading">
+              <h2 className="section-title">
+                <Globe size={28} aria-hidden="true" /> {t('home.visitors')}
+              </h2>
+              <p className="section-intro">{t('visitorMap.intro')}</p>
+            </div>
+            <VisitorMap />
+          </div>
+        </section>
+      )}
 
       <section className="section contact-section">
         <div className="container">
